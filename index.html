@@ -6,6 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <title>Lịch Việt & Ca Làm Việc</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 <style>
   :root {
     --sky-bg: linear-gradient(155deg, #38bdf8 0%, #0284c7 52%, #075985 100%);
@@ -21,7 +22,6 @@
     --page-bg: radial-gradient(circle at 78% 14%, #7dd3fc 0%, #0284c7 42%, #082f49 100%);
   }
 
-  /* Ban ngày: Trời quang nắng đẹp */
   body.wx-clear {
     --page-bg: radial-gradient(circle at 78% 14%, #7dd3fc 0%, #0284c7 42%, #082f49 100%);
     --sky-bg: linear-gradient(155deg, #38bdf8 0%, #0284c7 52%, #075985 100%);
@@ -30,7 +30,6 @@
     --card-inner: rgba(255, 255, 255, 0.14);
   }
 
-  /* Ban ngày: Ít mây / có nắng xen mây */
   body.wx-partly-cloudy {
     --page-bg: radial-gradient(circle at 75% 15%, #93c5fd 0%, #0369a1 45%, #0f172a 100%);
     --sky-bg: linear-gradient(155deg, #60a5fa 0%, #0284c7 54%, #1e3a8a 100%);
@@ -39,7 +38,6 @@
     --card-inner: rgba(255, 255, 255, 0.12);
   }
 
-  /* Ban ngày: Nhiều mây */
   body.wx-cloudy {
     --page-bg: radial-gradient(circle at 50% 10%, #94a3b8 0%, #334155 55%, #0f172a 100%);
     --sky-bg: linear-gradient(160deg, #64748b 0%, #475569 52%, #1e293b 100%);
@@ -48,7 +46,6 @@
     --card-inner: rgba(255, 255, 255, 0.1);
   }
 
-  /* Ban đêm: Quang đãng có trăng & sao */
   body.wx-clear-night {
     --page-bg: radial-gradient(circle at 78% 14%, #3730a3 0%, #0f172a 55%, #020617 100%);
     --sky-bg: linear-gradient(155deg, #1e1b4b 0%, #0f172a 55%, #020617 100%);
@@ -57,7 +54,6 @@
     --card-inner: rgba(255, 255, 255, 0.08);
   }
 
-  /* Ban đêm: Ít mây / nhiều mây đêm */
   body.wx-cloudy-night {
     --page-bg: radial-gradient(circle at 60% 12%, #1e293b 0%, #0f172a 58%, #020617 100%);
     --sky-bg: linear-gradient(160deg, #1e293b 0%, #0f172a 56%, #040814 100%);
@@ -66,7 +62,6 @@
     --card-inner: rgba(255, 255, 255, 0.07);
   }
 
-  /* Sương mù */
   body.wx-fog {
     --page-bg: radial-gradient(circle at 50% 15%, #cbd5e1 0%, #475569 58%, #1e293b 100%);
     --sky-bg: linear-gradient(160deg, #94a3b8 0%, #64748b 55%, #334155 100%);
@@ -75,7 +70,6 @@
     --card-inner: rgba(255, 255, 255, 0.11);
   }
 
-  /* Mưa phùn */
   body.wx-drizzle {
     --page-bg: radial-gradient(circle at 60% 12%, #64748b 0%, #1e3a5f 55%, #090d16 100%);
     --sky-bg: linear-gradient(160deg, #4b6584 0%, #2c4c6e 55%, #132238 100%);
@@ -84,7 +78,6 @@
     --card-inner: rgba(255, 255, 255, 0.09);
   }
 
-  /* Mưa / Mưa rào */
   body.wx-rain {
     --page-bg: radial-gradient(circle at 60% 10%, #475569 0%, #1e293b 55%, #090d16 100%);
     --sky-bg: linear-gradient(160deg, #334155 0%, #1e293b 55%, #0f172a 100%);
@@ -93,7 +86,6 @@
     --card-inner: rgba(255, 255, 255, 0.08);
   }
 
-  /* Dông / Sấm sét */
   body.wx-thunder {
     --page-bg: radial-gradient(circle at 60% 10%, #312e81 0%, #1e1b4b 52%, #070912 100%);
     --sky-bg: linear-gradient(160deg, #27274a 0%, #17172e 55%, #090b16 100%);
@@ -266,7 +258,7 @@
 
   .middle-grid {
     display: grid;
-    grid-template-columns: 1.38fr 1.04fr;
+    grid-template-columns: 1.32fr 1.12fr;
     gap: 10px;
     align-items: stretch;
   }
@@ -343,49 +335,70 @@
   .vn-map-wrap {
     position: relative;
     width: 100%;
-    height: 152px;
+    height: 164px;
     border-radius: 14px;
-    background: rgba(7, 47, 84, 0.35);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(7, 47, 84, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     overflow: hidden;
   }
 
-  .vn-map-wrap svg {
+  #leafletMap {
     width: 100%;
     height: 100%;
-    display: block;
+    z-index: 1;
+    background: #0b2d48;
   }
 
-  .sea-label {
-    font-size: 5.5px;
-    font-weight: 600;
-    fill: rgba(254, 249, 195, 0.96);
+  .leaflet-container {
+    font-family: inherit;
+    background: #0b2d48;
   }
 
-  .gps-pin {
-    position: absolute;
-    width: 9px;
-    height: 9px;
+  .leaflet-control-attribution {
+    font-size: 7.5px !important;
+    background: rgba(15, 23, 42, 0.65) !important;
+    color: rgba(248, 250, 252, 0.85) !important;
+    padding: 0 4px !important;
+  }
+
+  .leaflet-control-attribution a {
+    color: #fde047 !important;
+  }
+
+  .leaflet-control-zoom {
+    border: none !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  .leaflet-control-zoom a {
+    width: 20px !important;
+    height: 20px !important;
+    line-height: 20px !important;
+    font-size: 12px !important;
+    background: rgba(15, 23, 42, 0.78) !important;
+    color: #fff !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
+  }
+
+  .island-tag {
+    background: rgba(15, 23, 42, 0.72);
+    color: #fef08a;
+    border: 1px solid rgba(254, 240, 138, 0.45);
+    border-radius: 999px;
+    padding: 1px 5px;
+    font-size: 8.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  }
+
+  .gps-marker-dot {
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
     background: #fef08a;
     border: 2px solid #0284c7;
-    transform: translate(-50%, -50%);
-    box-shadow: 0 0 12px #fef08a;
-    transition: left 0.4s ease, top 0.4s ease;
-  }
-
-  .gps-pin::after {
-    content: "";
-    position: absolute;
-    inset: -5px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(254, 240, 138, 0.85);
-    animation: pulse 2s infinite;
-  }
-
-  @keyframes pulse {
-    0% { transform: scale(0.6); opacity: 1; }
-    100% { transform: scale(1.8); opacity: 0; }
+    box-shadow: 0 0 10px #fef08a;
   }
 
   .location-tag {
@@ -621,55 +634,7 @@
 
       <div class="panel map-panel">
         <div class="vn-map-wrap" id="vnMapWrap">
-          <svg viewBox="0 0 180 260" fill="none">
-            <defs>
-              <linearGradient id="vnMapGrad" x1="0" y1="0" x2="0.65" y2="1">
-                <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.88"/>
-                <stop offset="52%" stop-color="#7dd3fc" stop-opacity="0.72"/>
-                <stop offset="100%" stop-color="#fde047" stop-opacity="0.88"/>
-              </linearGradient>
-            </defs>
-
-            <g stroke="rgba(255,255,255,0.1)" stroke-width="0.75">
-              <line x1="0" y1="65" x2="180" y2="65"/>
-              <line x1="0" y1="130" x2="180" y2="130"/>
-              <line x1="0" y1="195" x2="180" y2="195"/>
-              <line x1="60" y1="0" x2="60" y2="260"/>
-              <line x1="120" y1="0" x2="120" y2="260"/>
-            </g>
-
-            <path d="
-              M 43 13
-              L 54 12 L 64 16 L 73 20 L 82 26 L 74 33 L 71 39 L 64 44
-              L 62 54 L 68 66 L 77 79 L 87 93 L 97 108 L 106 124
-              L 108 143 L 103 161 L 92 176 L 79 188 L 69 201 L 60 218
-              L 52 227 L 48 221 L 51 208 L 44 198 L 49 187 L 60 179
-              L 73 171 L 78 156 L 75 138 L 77 120 L 72 103 L 62 87
-              L 52 72 L 46 57 L 38 45 L 28 36 L 26 26 L 34 19 Z"
-              fill="url(#vnMapGrad)"
-              stroke="#ffffff"
-              stroke-width="1.35"
-              stroke-linejoin="round"
-            />
-
-            <ellipse cx="38" cy="201" rx="2.6" ry="4.8" transform="rotate(-14 38 201)"
-                     fill="#fef08a" stroke="#ffffff" stroke-width="0.75"/>
-
-            <g>
-              <circle cx="131" cy="110" r="1.4" fill="#fef08a"/>
-              <circle cx="136" cy="112" r="1.2" fill="#fef08a"/>
-              <circle cx="132" cy="116" r="1.2" fill="#fef08a"/>
-              <text x="118" y="125" class="sea-label">Hoàng Sa</text>
-            </g>
-
-            <g>
-              <circle cx="138" cy="193" r="1.4" fill="#fef08a"/>
-              <circle cx="143" cy="197" r="1.2" fill="#fef08a"/>
-              <circle cx="139" cy="202" r="1.2" fill="#fef08a"/>
-              <text x="123" y="211" class="sea-label">Trường Sa</text>
-            </g>
-          </svg>
-          <div class="gps-pin" id="gpsPin" style="left: 39.2%; top: 73.7%;"></div>
+          <div id="leafletMap"></div>
         </div>
         <div class="location-tag" id="locationText" onclick="initLocationAndWeather()" title="Nhấn để cập nhật vị trí">
           📍 TP. Hồ Chí Minh
@@ -729,6 +694,7 @@
   </div>
 </div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 /* ================= 1. DỮ LIỆU LỊCH CA INTEL (MONTHS_DB + FIXED_USER_DAYS) ================= */
 const FIXED_USER_DAYS = {
@@ -1006,7 +972,11 @@ function setMode(mode) {
   document.getElementById('btnMonthMode').classList.toggle('active', !isDay);
   document.getElementById('dayViewWrap').classList.toggle('hidden', !isDay);
   document.getElementById('monthViewWrap').classList.toggle('hidden', isDay);
-  if (!isDay) renderMonthCalendar();
+  if (!isDay) {
+    renderMonthCalendar();
+  } else if (vnLeafletMap) {
+    setTimeout(() => vnLeafletMap.invalidateSize(), 60);
+  }
 }
 
 /* ================= 3. THUẬT TOÁN ÂM LỊCH VIỆT NAM ================= */
@@ -1196,7 +1166,108 @@ function changeMonth(delta) {
 
 renderDayCard(selectedDate);
 
-/* ================= 4. ĐỊNH VỊ GPS & THỜI TIẾT NGÀY + ĐÊM ================= */
+/* ================= 4. BẢN ĐỒ LEAFLET + GEOJSON & MỐC BIỂN ĐẢO ================= */
+let vnLeafletMap = null;
+let gpsMarker = null;
+let geojsonLoaded = false;
+
+function initLeafletMap() {
+  if (typeof L === 'undefined') return;
+
+  vnLeafletMap = L.map('leafletMap', {
+    preferCanvas: true,
+    zoomControl: true,
+    attributionControl: true,
+    worldCopyJump: false
+  }).setView([15.8, 109.2], 4.2);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 16,
+    minZoom: 3,
+    attribution: '&copy; OSM'
+  }).addTo(vnLeafletMap);
+
+  // Mốc Hoàng Sa & Trường Sa trên bản đồ
+  const islands = [
+    { name: 'Hoàng Sa', lat: 16.5, lon: 112.0 },
+    { name: 'Trường Sa', lat: 10.0, lon: 114.2 }
+  ];
+
+  islands.forEach((isl) => {
+    L.circleMarker([isl.lat, isl.lon], {
+      radius: 2.5,
+      color: '#fef08a',
+      fillColor: '#f59e0b',
+      fillOpacity: 1,
+      weight: 1
+    }).addTo(vnLeafletMap);
+
+    L.marker([isl.lat, isl.lon], {
+      interactive: false,
+      icon: L.divIcon({
+        className: '',
+        html: `<div class="island-tag">${isl.name}</div>`,
+        iconSize: [52, 16],
+        iconAnchor: [26, -4]
+      })
+    }).addTo(vnLeafletMap);
+  });
+
+  // Thử nạp file GeoJSON chuẩn nếu có trên host/server
+  fetch('./vietnam-34-provinces.geojson')
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    })
+    .then((data) => {
+      geojsonLoaded = true;
+      const layer = L.geoJSON(data, {
+        style: {
+          color: '#fef08a',
+          weight: 1.1,
+          fillColor: '#38bdf8',
+          fillOpacity: 0.28
+        },
+        onEachFeature: (feature, lyr) => {
+          const props = feature.properties || {};
+          const name = props.name || props.TEN_TINH || props.NAME_1 || 'Tỉnh/Thành phố';
+          lyr.bindPopup(`<strong>${name}</strong>`);
+        }
+      }).addTo(vnLeafletMap);
+
+      if (layer.getBounds().isValid()) {
+        vnLeafletMap.fitBounds(layer.getBounds(), { padding: [8, 8] });
+      }
+    })
+    .catch(() => {
+      geojsonLoaded = false;
+    });
+
+  // Đặt marker GPS mặc định (TP.HCM)
+  updateMapPin(10.8231, 106.6297);
+}
+
+function updateMapPin(lat, lon) {
+  if (!vnLeafletMap) return;
+  const icon = L.divIcon({
+    className: '',
+    html: '<div class="gps-marker-dot"></div>',
+    iconSize: [11, 11],
+    iconAnchor: [5.5, 5.5]
+  });
+
+  if (!gpsMarker) {
+    gpsMarker = L.marker([lat, lon], { icon }).addTo(vnLeafletMap);
+  } else {
+    gpsMarker.setLatLng([lat, lon]);
+  }
+
+  if (!geojsonLoaded) {
+    vnLeafletMap.setView([15.6, 109.0], 4.2, { animate: true });
+  }
+}
+
+/* ================= 5. ĐỊNH VỊ GPS & THỜI TIẾT NGÀY + ĐÊM ================= */
 const CACHE_KEY = "lich_viet_widget_cache_v1";
 
 function saveCache(patch) {
@@ -1212,18 +1283,6 @@ function loadCache() {
   } catch (e) {
     return null;
   }
-}
-
-function updateMapPin(lat, lon) {
-  const clampedLat = Math.min(23.4, Math.max(8.5, lat));
-  const clampedLon = Math.min(109.5, Math.max(102.1, lon));
-  const svgX = 22 + (clampedLon - 102.0) * 8.2;
-  const svgY = 12 + (23.4 - clampedLat) * 14.3;
-  const leftPct = (svgX / 180) * 100;
-  const topPct = (svgY / 260) * 100;
-  const pin = document.getElementById('gpsPin');
-  pin.style.left = `${leftPct.toFixed(1)}%`;
-  pin.style.top = `${topPct.toFixed(1)}%`;
 }
 
 function resolveIsDaytime(apiIsDay) {
@@ -1381,7 +1440,7 @@ function initLocationAndWeather() {
   }
 }
 
-/* ================= 5. HIỆU ỨNG BẦU TRỜI NGÀY & ĐÊM ================= */
+/* ================= 6. HIỆU ỨNG BẦU TRỜI NGÀY & ĐÊM ================= */
 const canvas = document.getElementById('weatherCanvas');
 const ctx = canvas.getContext('2d');
 let currentFx = 'sun';
@@ -1498,7 +1557,6 @@ function drawMoonGlow(w, h) {
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, w, h);
 
-  // Vầng trăng dịu ban đêm
   ctx.fillStyle = 'rgba(248, 250, 252, 0.82)';
   ctx.beginPath();
   ctx.arc(moonX, moonY, 12.5, 0, Math.PI * 2);
@@ -1621,6 +1679,7 @@ function animateWeather() {
   requestAnimationFrame(animateWeather);
 }
 
+initLeafletMap();
 setWeatherState('clear', 'sun');
 animateWeather();
 initLocationAndWeather();
