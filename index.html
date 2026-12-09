@@ -6,7 +6,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <title>Lịch Việt & Ca Làm Việc</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 <style>
   :root {
     --sky-bg: linear-gradient(155deg, #38bdf8 0%, #0284c7 52%, #075985 100%);
@@ -332,73 +331,100 @@
     justify-content: space-between;
   }
 
+  /* Khung bản đồ nền xanh biển đậm, đảo trắng nổi bật */
   .vn-map-wrap {
     position: relative;
     width: 100%;
-    height: 164px;
+    height: 166px;
     border-radius: 14px;
-    background: rgba(7, 47, 84, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background:
+      radial-gradient(circle at 72% 22%, rgba(56, 189, 248, 0.28) 0%, transparent 55%),
+      linear-gradient(165deg, #0b4a75 0%, #062b49 58%, #031729 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     overflow: hidden;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.45);
   }
 
-  #leafletMap {
+  .vn-map-svg {
+    position: relative;
     width: 100%;
     height: 100%;
+    display: block;
     z-index: 1;
-    background: #0b2d48;
   }
 
-  .leaflet-container {
-    font-family: inherit;
-    background: #0b2d48;
+  .vn-landmass {
+    fill: #ffffff;
+    stroke: rgba(186, 230, 253, 0.85);
+    stroke-width: 1.1;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 4px 10px rgba(0, 12, 26, 0.55));
   }
 
-  .leaflet-control-attribution {
-    font-size: 7.5px !important;
-    background: rgba(15, 23, 42, 0.65) !important;
-    color: rgba(248, 250, 252, 0.85) !important;
-    padding: 0 4px !important;
+  .vn-island {
+    fill: #ffffff;
+    stroke: rgba(186, 230, 253, 0.7);
+    stroke-width: 0.7;
   }
 
-  .leaflet-control-attribution a {
-    color: #fde047 !important;
+  .vn-archipelago-dot {
+    fill: #ffffff;
+    opacity: 0.92;
   }
 
-  .leaflet-control-zoom {
-    border: none !important;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
-  }
-
-  .leaflet-control-zoom a {
-    width: 20px !important;
-    height: 20px !important;
-    line-height: 20px !important;
-    font-size: 12px !important;
-    background: rgba(15, 23, 42, 0.78) !important;
-    color: #fff !important;
-    border-color: rgba(255, 255, 255, 0.18) !important;
-  }
-
-  .island-tag {
-    background: rgba(15, 23, 42, 0.72);
-    color: #fef08a;
-    border: 1px solid rgba(254, 240, 138, 0.45);
-    border-radius: 999px;
-    padding: 1px 5px;
-    font-size: 8.5px;
+  .island-label {
+    fill: #7dd3fc;
+    font-size: 7.4px;
     font-weight: 700;
-    white-space: nowrap;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    letter-spacing: 0.3px;
+    text-anchor: middle;
   }
 
-  .gps-marker-dot {
-    width: 11px;
-    height: 11px;
+  .island-label-sub {
+    fill: #bae6fd;
+    font-size: 5.8px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    text-anchor: middle;
+    opacity: 0.9;
+  }
+
+  /* Chấm / Pin vị trí thực tế */
+  .gps-pin-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .gps-pin-wrap {
+    position: absolute;
+    transform: translate(-50%, -82%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .gps-pulse {
+    position: absolute;
+    bottom: 2px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
-    background: #fef08a;
-    border: 2px solid #0284c7;
-    box-shadow: 0 0 10px #fef08a;
+    background: rgba(239, 68, 68, 0.32);
+    animation: pinPulse 2s infinite;
+  }
+
+  @keyframes pinPulse {
+    0% { transform: scale(0.65); opacity: 0.9; }
+    100% { transform: scale(1.75); opacity: 0; }
+  }
+
+  .gps-pin-icon {
+    position: relative;
+    width: 16px;
+    height: 22px;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55));
   }
 
   .location-tag {
@@ -634,8 +660,88 @@
 
       <div class="panel map-panel">
         <div class="vn-map-wrap" id="vnMapWrap">
-          <div id="leafletMap"></div>
+          <!-- Bản đồ Việt Nam trắng nổi trên nền xanh biển + Hoàng Sa & Trường Sa -->
+          <svg class="vn-map-svg" viewBox="0 0 220 260" preserveAspectRatio="xMidYMid meet">
+            <!-- Đường kinh/vĩ tuyến mờ nhẹ -->
+            <g stroke="rgba(186,230,253,0.12)" stroke-width="0.6" fill="none">
+              <line x1="0" y1="65" x2="220" y2="65" />
+              <line x1="0" y1="130" x2="220" y2="130" />
+              <line x1="0" y1="195" x2="220" y2="195" />
+              <line x1="55" y1="0" x2="55" y2="260" />
+              <line x1="110" y1="0" x2="110" y2="260" />
+              <line x1="165" y1="0" x2="165" y2="260" />
+            </g>
+
+            <!-- Lục địa & bờ biển Việt Nam (từ 102.0E-116.5E, 8.0N-23.6N) -->
+            <path class="vn-landmass" d="
+              M 14 14
+              L 24 11 L 34 15 L 43 10 L 54 12 L 63 9 L 70 15
+              L 66 23 L 72 28 L 83 26 L 87 33 L 78 39 L 71 42
+              L 65 50 L 59 54 L 54 52 L 50 58 L 44 63
+              L 39 67 L 42 74 L 46 80 L 42 86 L 45 92
+              L 52 96 L 61 103 L 68 112 L 73 122 L 76 134
+              L 77 148 L 76 162 L 73 175 L 77 186 L 84 194
+              L 87 202 L 82 209 L 75 213 L 68 216 L 63 224
+              L 59 235 L 54 246 L 48 251 L 44 244 L 45 232
+              L 41 224 L 32 223 L 23 220 L 20 212 L 26 205
+              L 33 199 L 38 193 L 44 188 L 51 184 L 58 178
+              L 63 169 L 65 156 L 64 141 L 60 127 L 54 115
+              L 46 105 L 37 96 L 31 85 L 28 73 L 24 61
+              L 19 49 L 15 36 L 12 24 Z
+            " />
+
+            <!-- Lớp GeoJSON phủ thêm nếu có file ./vietnam-34-provinces.geojson -->
+            <g id="geojsonOverlayLayer"></g>
+
+            <!-- Đảo Phú Quốc -->
+            <ellipse class="vn-island" cx="31" cy="215" rx="3.4" ry="5.5" transform="rotate(-18 31 215)" />
+
+            <!-- Quần đảo Hoàng Sa -->
+            <text class="island-label-sub" x="155" y="99">QUẦN ĐẢO</text>
+            <text class="island-label" x="155" y="107">HOÀNG SA</text>
+            <g class="vn-archipelago-dot">
+              <circle cx="144" cy="112" r="1.3" />
+              <circle cx="148" cy="110" r="1.5" />
+              <circle cx="152" cy="112" r="1.2" />
+              <circle cx="156" cy="111" r="1.6" />
+              <circle cx="160" cy="113" r="1.2" />
+              <circle cx="164" cy="115" r="1.4" />
+              <circle cx="150" cy="116" r="1.1" />
+              <circle cx="157" cy="117" r="1.2" />
+            </g>
+
+            <!-- Quần đảo Trường Sa -->
+            <text class="island-label-sub" x="157" y="176">QUẦN ĐẢO</text>
+            <text class="island-label" x="157" y="184">TRƯỜNG SA</text>
+            <g class="vn-archipelago-dot">
+              <circle cx="136" cy="189" r="1.2" />
+              <circle cx="143" cy="193" r="1.4" />
+              <circle cx="151" cy="190" r="1.3" />
+              <circle cx="159" cy="195" r="1.5" />
+              <circle cx="167" cy="192" r="1.2" />
+              <circle cx="174" cy="198" r="1.3" />
+              <circle cx="146" cy="202" r="1.3" />
+              <circle cx="155" cy="205" r="1.5" />
+              <circle cx="164" cy="204" r="1.2" />
+              <circle cx="171" cy="209" r="1.4" />
+              <circle cx="150" cy="213" r="1.2" />
+              <circle cx="160" cy="215" r="1.3" />
+            </g>
+          </svg>
+
+          <!-- Chấm / Pin vị trí thực tế theo tọa độ (lat, lon) -->
+          <div class="gps-pin-layer">
+            <div class="gps-pin-wrap" id="gpsPinWrap" style="left: 47%; top: 80%;">
+              <div class="gps-pulse"></div>
+              <svg class="gps-pin-icon" viewBox="0 0 24 32">
+                <path d="M12 1C6.48 1 2 5.48 2 11c0 7.25 10 19.5 10 19.5S22 18.25 22 11c0-5.52-4.48-10-10-10z"
+                      fill="#ef4444" stroke="#ffffff" stroke-width="2" />
+                <circle cx="12" cy="11" r="4" fill="#fef08a" />
+              </svg>
+            </div>
+          </div>
         </div>
+
         <div class="location-tag" id="locationText" onclick="initLocationAndWeather()" title="Nhấn để cập nhật vị trí">
           📍 TP. Hồ Chí Minh
         </div>
@@ -694,7 +800,6 @@
   </div>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 /* ================= 1. DỮ LIỆU LỊCH CA INTEL (MONTHS_DB + FIXED_USER_DAYS) ================= */
 const FIXED_USER_DAYS = {
@@ -972,11 +1077,7 @@ function setMode(mode) {
   document.getElementById('btnMonthMode').classList.toggle('active', !isDay);
   document.getElementById('dayViewWrap').classList.toggle('hidden', !isDay);
   document.getElementById('monthViewWrap').classList.toggle('hidden', isDay);
-  if (!isDay) {
-    renderMonthCalendar();
-  } else if (vnLeafletMap) {
-    setTimeout(() => vnLeafletMap.invalidateSize(), 60);
-  }
+  if (!isDay) renderMonthCalendar();
 }
 
 /* ================= 3. THUẬT TOÁN ÂM LỊCH VIỆT NAM ================= */
@@ -1166,106 +1267,72 @@ function changeMonth(delta) {
 
 renderDayCard(selectedDate);
 
-/* ================= 4. BẢN ĐỒ LEAFLET + GEOJSON & MỐC BIỂN ĐẢO ================= */
-let vnLeafletMap = null;
-let gpsMarker = null;
-let geojsonLoaded = false;
+/* ================= 4. GHIM TỌA ĐỘ GPS THỰC TẾ + GEOJSON OVERLAY ================= */
+const MAP_BOUNDS = {
+  minLon: 102.0,
+  maxLon: 116.5,
+  minLat: 8.0,
+  maxLat: 23.6,
+  svgW: 220,
+  svgH: 260
+};
 
-function initLeafletMap() {
-  if (typeof L === 'undefined') return;
-
-  vnLeafletMap = L.map('leafletMap', {
-    preferCanvas: true,
-    zoomControl: true,
-    attributionControl: true,
-    worldCopyJump: false
-  }).setView([15.8, 109.2], 4.2);
-
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 16,
-    minZoom: 3,
-    attribution: '&copy; OSM'
-  }).addTo(vnLeafletMap);
-
-  // Mốc Hoàng Sa & Trường Sa trên bản đồ
-  const islands = [
-    { name: 'Hoàng Sa', lat: 16.5, lon: 112.0 },
-    { name: 'Trường Sa', lat: 10.0, lon: 114.2 }
-  ];
-
-  islands.forEach((isl) => {
-    L.circleMarker([isl.lat, isl.lon], {
-      radius: 2.5,
-      color: '#fef08a',
-      fillColor: '#f59e0b',
-      fillOpacity: 1,
-      weight: 1
-    }).addTo(vnLeafletMap);
-
-    L.marker([isl.lat, isl.lon], {
-      interactive: false,
-      icon: L.divIcon({
-        className: '',
-        html: `<div class="island-tag">${isl.name}</div>`,
-        iconSize: [52, 16],
-        iconAnchor: [26, -4]
-      })
-    }).addTo(vnLeafletMap);
-  });
-
-  // Thử nạp file GeoJSON chuẩn nếu có trên host/server
-  fetch('./vietnam-34-provinces.geojson')
-    .then((res) => {
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json();
-    })
-    .then((data) => {
-      geojsonLoaded = true;
-      const layer = L.geoJSON(data, {
-        style: {
-          color: '#fef08a',
-          weight: 1.1,
-          fillColor: '#38bdf8',
-          fillOpacity: 0.28
-        },
-        onEachFeature: (feature, lyr) => {
-          const props = feature.properties || {};
-          const name = props.name || props.TEN_TINH || props.NAME_1 || 'Tỉnh/Thành phố';
-          lyr.bindPopup(`<strong>${name}</strong>`);
-        }
-      }).addTo(vnLeafletMap);
-
-      if (layer.getBounds().isValid()) {
-        vnLeafletMap.fitBounds(layer.getBounds(), { padding: [8, 8] });
-      }
-    })
-    .catch(() => {
-      geojsonLoaded = false;
-    });
-
-  // Đặt marker GPS mặc định (TP.HCM)
-  updateMapPin(10.8231, 106.6297);
+function latLonToSvg(lat, lon) {
+  const x = ((lon - MAP_BOUNDS.minLon) / (MAP_BOUNDS.maxLon - MAP_BOUNDS.minLon)) * MAP_BOUNDS.svgW;
+  const y = ((MAP_BOUNDS.maxLat - lat) / (MAP_BOUNDS.maxLat - MAP_BOUNDS.minLat)) * MAP_BOUNDS.svgH;
+  return { x, y };
 }
 
 function updateMapPin(lat, lon) {
-  if (!vnLeafletMap) return;
-  const icon = L.divIcon({
-    className: '',
-    html: '<div class="gps-marker-dot"></div>',
-    iconSize: [11, 11],
-    iconAnchor: [5.5, 5.5]
-  });
-
-  if (!gpsMarker) {
-    gpsMarker = L.marker([lat, lon], { icon }).addTo(vnLeafletMap);
-  } else {
-    gpsMarker.setLatLng([lat, lon]);
-  }
-
-  if (!geojsonLoaded) {
-    vnLeafletMap.setView([15.6, 109.0], 4.2, { animate: true });
-  }
+  const pin = document.getElementById('gpsPinWrap');
+  if (!pin) return;
+  const pt = latLonToSvg(lat, lon);
+  const leftPct = Math.max(8, Math.min(92, (pt.x / MAP_BOUNDS.svgW) * 100));
+  const topPct = Math.max(8, Math.min(92, (pt.y / MAP_BOUNDS.svgH) * 100));
+  pin.style.left = `${leftPct.toFixed(1)}%`;
+  pin.style.top = `${topPct.toFixed(1)}%`;
 }
+
+// Nếu có file ./vietnam-34-provinces.geojson trên server/GitHub Pages thì vẽ thêm đường ranh giới mảnh
+(function tryLoadGeoJsonOverlay() {
+  const target = document.getElementById('geojsonOverlayLayer');
+  if (!target) return;
+
+  fetch('./vietnam-34-provinces.geojson')
+    .then((res) => {
+      if (!res.ok) throw new Error('No GeoJSON');
+      return res.json();
+    })
+    .then((data) => {
+      const ns = 'http://www.w3.org/2000/svg';
+      const coordsList = [];
+
+      function collectRings(geom) {
+        if (!geom) return;
+        if (geom.type === 'Polygon') coordsList.push(...geom.coordinates);
+        else if (geom.type === 'MultiPolygon') geom.coordinates.forEach(p => coordsList.push(...p));
+        else if (geom.type === 'Feature') collectRings(geom.geometry);
+        else if (geom.type === 'FeatureCollection') geom.features.forEach(f => collectRings(f.geometry));
+      }
+
+      collectRings(data);
+      coordsList.forEach((ring) => {
+        if (!Array.isArray(ring) || ring.length < 2) return;
+        const dStr = ring.map(([lon, lat], idx) => {
+          const pt = latLonToSvg(lat, lon);
+          return `${idx === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`;
+        }).join(' ') + ' Z';
+
+        const pathEl = document.createElementNS(ns, 'path');
+        pathEl.setAttribute('d', dStr);
+        pathEl.setAttribute('fill', 'rgba(255, 255, 255, 0.88)');
+        pathEl.setAttribute('stroke', 'rgba(2, 132, 199, 0.45)');
+        pathEl.setAttribute('stroke-width', '0.55');
+        target.appendChild(pathEl);
+      });
+    })
+    .catch(() => {});
+})();
 
 /* ================= 5. ĐỊNH VỊ GPS & THỜI TIẾT NGÀY + ĐÊM ================= */
 const CACHE_KEY = "lich_viet_widget_cache_v1";
@@ -1679,7 +1746,6 @@ function animateWeather() {
   requestAnimationFrame(animateWeather);
 }
 
-initLeafletMap();
 setWeatherState('clear', 'sun');
 animateWeather();
 initLocationAndWeather();
