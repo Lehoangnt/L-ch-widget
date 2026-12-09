@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<title>Lịch Việt Glass Widget</title>
+<title>Lịch Việt & Ca Làm Việc</title>
 <style>
   :root {
     --glass-bg: rgba(18, 22, 33, 0.58);
@@ -15,6 +15,8 @@
     --text-sub: rgba(226, 232, 240, 0.72);
     --accent: #f59e0b;
     --accent-soft: rgba(245, 158, 11, 0.2);
+    --shift-bg: rgba(56, 189, 248, 0.18);
+    --shift-border: rgba(56, 189, 248, 0.45);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -31,7 +33,6 @@
     overflow-x: hidden;
   }
 
-  /* Khung Widget chính */
   .widget-shell {
     position: relative;
     width: 100%;
@@ -46,7 +47,6 @@
     padding: 18px;
   }
 
-  /* Canvas hiệu ứng thời tiết phủ toàn khung */
   #weatherCanvas {
     position: absolute;
     inset: 0;
@@ -61,17 +61,16 @@
     z-index: 2;
   }
 
-  /* Thanh trên cùng: Lời chào + Chuyển chế độ Ngày / Tháng + Giờ */
   .top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   .greeting-box h2 {
-    font-size: 16px;
+    font-size: 15.5px;
     font-weight: 700;
     letter-spacing: -0.2px;
   }
@@ -85,7 +84,7 @@
   .top-right {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
   }
 
   .mode-switch {
@@ -102,7 +101,7 @@
     color: var(--text-sub);
     font-size: 11px;
     font-weight: 600;
-    padding: 4px 10px;
+    padding: 4px 9px;
     border-radius: 999px;
     cursor: pointer;
     transition: 0.2s;
@@ -114,16 +113,65 @@
   }
 
   .live-clock {
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.5px;
   }
 
-  /* Khu vực giữa: Lịch + Bản đồ Việt Nam */
+  /* Banner ca làm việc trong ngày */
+  .shift-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--shift-bg);
+    border: 1px solid var(--shift-border);
+    border-radius: 16px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+  }
+
+  .shift-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .shift-badge {
+    background: #38bdf8;
+    color: #082f49;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .shift-text {
+    font-size: 11.5px;
+    color: #f1f5f9;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .shift-edit-btn {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
   .middle-grid {
     display: grid;
-    grid-template-columns: 1.45fr 1fr;
+    grid-template-columns: 1.42fr 1fr;
     gap: 10px;
     align-items: stretch;
   }
@@ -139,16 +187,15 @@
     padding: 12px;
   }
 
-  /* Chế độ Lịch Ngày */
   .day-hero {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 10px;
+    gap: 11px;
+    margin-bottom: 9px;
   }
 
   .big-solar {
-    font-size: 48px;
+    font-size: 46px;
     font-weight: 800;
     line-height: 1;
     color: #fff;
@@ -156,13 +203,13 @@
   }
 
   .day-meta .weekday {
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 700;
     color: #fbbf24;
   }
 
   .day-meta .month-year {
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--text-sub);
     margin-top: 2px;
   }
@@ -180,7 +227,7 @@
 
   .lunar-details {
     font-size: 11.5px;
-    line-height: 1.55;
+    line-height: 1.5;
     color: var(--text-sub);
     border-top: 1px dashed rgba(255, 255, 255, 0.12);
     padding-top: 8px;
@@ -191,7 +238,6 @@
     font-weight: 600;
   }
 
-  /* Bản đồ Việt Nam + Định vị */
   .map-panel {
     display: flex;
     flex-direction: column;
@@ -203,16 +249,24 @@
   .vn-map-wrap {
     position: relative;
     width: 100%;
-    height: 132px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    height: 144px;
+    border-radius: 14px;
+    background: radial-gradient(circle at 65% 45%, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.35));
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    overflow: hidden;
   }
 
   .vn-map-wrap svg {
     width: 100%;
     height: 100%;
-    overflow: visible;
+    display: block;
+  }
+
+  .sea-label {
+    font-size: 6.5px;
+    font-weight: 600;
+    fill: rgba(254, 240, 138, 0.9);
+    letter-spacing: 0.2px;
   }
 
   .gps-pin {
@@ -256,9 +310,9 @@
     overflow: hidden;
     text-overflow: ellipsis;
     cursor: pointer;
+    margin-top: 6px;
   }
 
-  /* Chế độ Lịch Tháng */
   .month-header {
     display: flex;
     align-items: center;
@@ -307,6 +361,7 @@
     justify-content: center;
     cursor: pointer;
     transition: 0.15s;
+    position: relative;
   }
 
   .cal-cell:hover { background: rgba(255, 255, 255, 0.08); }
@@ -324,12 +379,78 @@
   }
 
   .cal-cell .l-num {
-    font-size: 9px;
+    font-size: 8.5px;
     margin-top: 2px;
     opacity: 0.85;
   }
 
-  /* Thanh Thời tiết dưới cùng */
+  .cal-cell .shift-dot {
+    font-size: 8px;
+    font-weight: 700;
+    color: #7dd3fc;
+    margin-top: 1px;
+    line-height: 1;
+  }
+
+  .cal-cell.today .shift-dot {
+    color: #fff;
+  }
+
+  /* Modal cài đặt ca & ghi chú */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+  }
+
+  .modal-box {
+    width: 100%;
+    max-width: 370px;
+    background: #111827;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 22px;
+    padding: 16px;
+    color: #f8fafc;
+  }
+
+  .modal-box h3 { font-size: 15px; margin-bottom: 10px; }
+  .field-row { margin-bottom: 10px; }
+  .field-row label { display: block; font-size: 11.5px; color: var(--text-sub); margin-bottom: 4px; }
+  .field-row input, .field-row select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    font-size: 12.5px;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .btn-sec, .btn-pri {
+    border: none;
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-sec { background: rgba(255, 255, 255, 0.1); color: #e2e8f0; }
+  .btn-pri { background: var(--accent); color: #111827; }
+
   .weather-bar {
     margin-top: 10px;
     background: var(--card-inner);
@@ -392,11 +513,9 @@
 <body>
 
 <div class="widget-shell">
-  <!-- Canvas hiệu ứng Mưa / Nắng / Mây phủ toàn khung -->
   <canvas id="weatherCanvas"></canvas>
 
   <div class="widget-content">
-    <!-- Header -->
     <div class="top-bar">
       <div class="greeting-box">
         <h2 id="greetingText">Chào bạn</h2>
@@ -411,7 +530,15 @@
       </div>
     </div>
 
-    <!-- Chế độ Lịch Ngày + Bản đồ VN -->
+    <!-- Thanh hiển thị Ca làm việc / Lịch cá nhân -->
+    <div class="shift-strip">
+      <div class="shift-info">
+        <span class="shift-badge" id="shiftCodeBadge">CA A1</span>
+        <span class="shift-text" id="shiftDescText">Chạm Ca/Lịch để chỉnh ca & ghi chú</span>
+      </div>
+      <button class="shift-edit-btn" onclick="openShiftModal()">Ca / Lịch</button>
+    </div>
+
     <div class="middle-grid" id="dayViewWrap">
       <div class="panel">
         <div class="day-hero">
@@ -425,51 +552,83 @@
         <div class="lunar-details">
           <div>Âm lịch: <strong id="lunarFullText">--</strong></div>
           <div>Can Chi: <strong id="canChiText">--</strong></div>
-          <div>Tiết khí / Trực: <strong id="hoangDaoText">Ngày đẹp • Bình an</strong></div>
+          <div>Lịch làm việc: <strong id="workNoteText">Theo cấu hình ca</strong></div>
         </div>
       </div>
 
-      <!-- Bản đồ Việt Nam + Định vị GPS -->
       <div class="panel map-panel">
         <div class="vn-map-wrap" id="vnMapWrap">
-          <!-- Vector bản đồ Việt Nam + Hoàng Sa + Trường Sa -->
-          <svg viewBox="0 0 140 220" fill="none">
+          <svg viewBox="0 0 160 220" fill="none">
             <defs>
-              <linearGradient id="vnGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
-                <stop offset="50%" stop-color="#818cf8" stop-opacity="0.45"/>
-                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.55"/>
+              <linearGradient id="vnLandGrad" x1="0" y1="0" x2="0.8" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.72"/>
+                <stop offset="52%" stop-color="#60a5fa" stop-opacity="0.58"/>
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.72"/>
               </linearGradient>
+              <filter id="mapGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="2.2" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
             </defs>
-            <!-- Đất liền hình chữ S -->
-            <path d="M46 12 L62 10 L74 18 L78 29 L68 38 L73 48 L63 56 L58 68 L64 82 L75 96 L88 112 L95 130 L93 150 L83 166 L69 175 L57 188 L49 198 L42 192 L46 178 L37 168 L44 156 L56 150 L64 136 L62 118 L52 98 L45 78 L42 58 L35 42 L38 24 Z"
-                  fill="url(#vnGrad)" stroke="rgba(255,255,255,0.45)" stroke-width="1.3" stroke-linejoin="round"/>
-            <!-- Phú Quốc -->
-            <circle cx="34" cy="176" r="2.2" fill="#93c5fd"/>
-            <!-- Quần đảo Hoàng Sa -->
-            <g fill="#fde68a">
-              <circle cx="106" cy="96" r="1.4"/>
-              <circle cx="111" cy="98" r="1.2"/>
-              <circle cx="108" cy="102" r="1.1"/>
-              <text x="96" y="111" font-size="6.5" fill="rgba(255,255,255,0.75)">Hoàng Sa</text>
+
+            <g stroke="rgba(255,255,255,0.06)" stroke-width="0.7">
+              <line x1="0" y1="55" x2="160" y2="55"/>
+              <line x1="0" y1="110" x2="160" y2="110"/>
+              <line x1="0" y1="165" x2="160" y2="165"/>
+              <line x1="53" y1="0" x2="53" y2="220"/>
+              <line x1="106" y1="0" x2="106" y2="220"/>
             </g>
-            <!-- Quần đảo Trường Sa -->
-            <g fill="#fde68a">
-              <circle cx="114" cy="164" r="1.4"/>
-              <circle cx="120" cy="168" r="1.2"/>
-              <circle cx="116" cy="172" r="1.2"/>
-              <text x="98" y="182" font-size="6.5" fill="rgba(255,255,255,0.75)">Trường Sa</text>
+
+            <path d="
+              M 54 14
+              C 66 13, 78 18, 82 27
+              C 84 33, 76 38, 75 45
+              C 74 52, 67 57, 64 66
+              C 61 76, 68 88, 79 101
+              C 91 115, 102 129, 100 146
+              C 98 161, 87 171, 74 179
+              C 65 185, 59 195, 51 201
+              C 45 204, 41 198, 44 190
+              C 47 182, 41 175, 43 166
+              C 45 158, 56 153, 62 142
+              C 68 131, 65 115, 57 98
+              C 49 82, 46 66, 44 49
+              C 42 35, 43 16, 54 14 Z"
+              fill="url(#vnLandGrad)"
+              stroke="rgba(255,255,255,0.75)"
+              stroke-width="1.3"
+              stroke-linejoin="round"
+              filter="url(#mapGlow)"
+            />
+
+            <ellipse cx="36" cy="182" rx="3.2" ry="5.5" transform="rotate(-18 36 182)"
+                     fill="rgba(125, 211, 252, 0.75)" stroke="rgba(255,255,255,0.6)" stroke-width="0.8"/>
+
+            <g>
+              <circle cx="118" cy="96" r="1.5" fill="#fde047"/>
+              <circle cx="123" cy="98" r="1.2" fill="#fde047"/>
+              <circle cx="119" cy="102" r="1.3" fill="#fde047"/>
+              <text x="105" y="112" class="sea-label">Hoàng Sa</text>
+            </g>
+
+            <g>
+              <circle cx="122" cy="158" r="1.5" fill="#fde047"/>
+              <circle cx="128" cy="162" r="1.2" fill="#fde047"/>
+              <circle cx="123" cy="167" r="1.3" fill="#fde047"/>
+              <text x="107" y="177" class="sea-label">Trường Sa</text>
             </g>
           </svg>
-          <div class="gps-pin" id="gpsPin" style="left: 48%; top: 75%;"></div>
+          <div class="gps-pin" id="gpsPin" style="left: 44%; top: 76%;"></div>
         </div>
         <div class="location-tag" id="locationText" onclick="initLocationAndWeather()" title="Nhấn để cập nhật vị trí">
-          📍 Đang định vị...
+          📍 TP. Hồ Chí Minh
         </div>
       </div>
     </div>
 
-    <!-- Chế độ Lịch Tháng -->
     <div class="middle-grid month-mode hidden" id="monthViewWrap">
       <div class="panel">
         <div class="month-header">
@@ -481,7 +640,6 @@
       </div>
     </div>
 
-    <!-- Thanh Thời tiết + Nút thử hiệu ứng Mưa / Nắng / Mây -->
     <div class="weather-bar">
       <div class="weather-main">
         <div class="temp-now" id="tempNow">--°</div>
@@ -499,10 +657,48 @@
   </div>
 </div>
 
+<!-- Modal cấu hình Ca làm việc & Ghi chú ngày -->
+<div class="modal-backdrop hidden" id="shiftModal">
+  <div class="modal-box">
+    <h3>Cấu hình Ca & Lịch làm việc</h3>
+    <div class="field-row">
+      <label>Mã ca mặc định</label>
+      <select id="shiftPresetSelect" onchange="syncCustomShiftInput()">
+        <option value="A1">A1</option>
+        <option value="A2">A2</option>
+        <option value="A3">A3</option>
+        <option value="AC4">AC4</option>
+        <option value="BD4">BD4</option>
+        <option value="A123">A123</option>
+        <option value="B123">B123</option>
+        <option value="C123">C123</option>
+        <option value="D123">D123</option>
+        <option value="CUSTOM">Tự nhập...</option>
+      </select>
+    </div>
+    <div class="field-row">
+      <label>Tên ca / Khung giờ hiển thị</label>
+      <input type="text" id="shiftCustomInput" placeholder="VD: A1 - Ca ngày hoặc Ca đêm" />
+    </div>
+    <div class="field-row">
+      <label>Ghi chú / lịch riêng cho ngày đang xem</label>
+      <input type="text" id="dayCustomNoteInput" placeholder="VD: Đổi ca, nghỉ phép, họp..." />
+    </div>
+    <div class="modal-actions">
+      <button class="btn-sec" onclick="closeShiftModal()">Đóng</button>
+      <button class="btn-pri" onclick="saveShiftConfig()">Lưu lại</button>
+    </div>
+  </div>
+</div>
+
 <script>
 /* ================= 1. ĐỒNG HỒ & CHUYỂN CHẾ ĐỘ ================= */
 let viewMonthDate = new Date();
 let selectedDate = new Date();
+
+function toDateKey(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
 
 function updateClock() {
   const now = new Date();
@@ -529,7 +725,80 @@ function setMode(mode) {
   if (!isDay) renderMonthCalendar();
 }
 
-/* ================= 2. THUẬT TOÁN ÂM LỊCH VIỆT NAM (CHUẨN HỒ NGỌC ĐỨC) ================= */
+/* ================= 2. LỊCH LÀM VIỆC & GHI CHÚ THEO NGÀY ================= */
+const SHIFT_STORAGE_KEY = "lich_lam_viec_widget_v1";
+
+function getShiftState() {
+  try {
+    return JSON.parse(localStorage.getItem(SHIFT_STORAGE_KEY) || "{}") || {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveShiftState(next) {
+  try {
+    localStorage.setItem(SHIFT_STORAGE_KEY, JSON.stringify(next));
+  } catch (e) {}
+}
+
+function renderShiftForDate(dateObj) {
+  const st = getShiftState();
+  const code = st.defaultCode || "A1";
+  const label = st.defaultLabel || `Ca ${code}`;
+  const notes = st.notes || {};
+  const dayNote = notes[toDateKey(dateObj)] || "";
+
+  document.getElementById('shiftCodeBadge').textContent = `CA ${code}`;
+  document.getElementById('shiftDescText').textContent = dayNote ? `${label} • ${dayNote}` : label;
+  document.getElementById('workNoteText').textContent = dayNote ? `${label} (${dayNote})` : label;
+}
+
+function openShiftModal() {
+  const st = getShiftState();
+  const code = st.defaultCode || "A1";
+  const sel = document.getElementById('shiftPresetSelect');
+  const exists = Array.from(sel.options).some(o => o.value === code);
+  sel.value = exists ? code : "CUSTOM";
+  document.getElementById('shiftCustomInput').value = st.defaultLabel || `Ca ${code}`;
+  const notes = st.notes || {};
+  document.getElementById('dayCustomNoteInput').value = notes[toDateKey(selectedDate)] || "";
+  document.getElementById('shiftModal').classList.remove('hidden');
+}
+
+function closeShiftModal() {
+  document.getElementById('shiftModal').classList.add('hidden');
+}
+
+function syncCustomShiftInput() {
+  const v = document.getElementById('shiftPresetSelect').value;
+  if (v !== "CUSTOM") {
+    document.getElementById('shiftCustomInput').value = `Ca ${v}`;
+  }
+}
+
+function saveShiftConfig() {
+  const selVal = document.getElementById('shiftPresetSelect').value;
+  const customLabel = document.getElementById('shiftCustomInput').value.trim();
+  const code = selVal !== "CUSTOM" ? selVal : (customLabel.replace(/^ca\s+/i, '').split(/\s+/)[0] || "CA");
+  const label = customLabel || `Ca ${code}`;
+  const noteText = document.getElementById('dayCustomNoteInput').value.trim();
+
+  const st = getShiftState();
+  const notes = st.notes || {};
+  const key = toDateKey(selectedDate);
+  if (noteText) notes[key] = noteText;
+  else delete notes[key];
+
+  saveShiftState({ ...st, defaultCode: code, defaultLabel: label, notes });
+  closeShiftModal();
+  renderShiftForDate(selectedDate);
+  if (!document.getElementById('monthViewWrap').classList.contains('hidden')) {
+    renderMonthCalendar();
+  }
+}
+
+/* ================= 3. THUẬT TOÁN ÂM LỊCH VIỆT NAM ================= */
 function jdFromDate(dd, mm, yy) {
   const a = Math.floor((14 - mm) / 12);
   const y = yy + 4800 - a;
@@ -633,9 +902,8 @@ const THU = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm",
 
 function getCanChiInfo(lunar) {
   const yearCC = `${CAN[(lunar.year + 6) % 10]} ${CHI[(lunar.year + 8) % 12]}`;
-  const monthCC = `${CAN[(lunar.year * 12 + lunar.month + 3) % 10]} ${CHI[(lunar.month + 1) % 12]}`;
   const dayCC = `${CAN[(lunar.jd + 9) % 10]} ${CHI[(lunar.jd + 1) % 12]}`;
-  return { yearCC, monthCC, dayCC };
+  return { yearCC, dayCC };
 }
 
 function renderDayCard(dateObj) {
@@ -651,12 +919,17 @@ function renderDayCard(dateObj) {
   document.getElementById('lunarShortText').textContent = `ÂL: ${lunar.day}/${lunar.month}${lunar.leap ? ' nhuận' : ''}`;
   document.getElementById('lunarFullText').textContent = `Mùng ${lunar.day} tháng ${lunar.month}${lunar.leap ? ' (Nhuận)' : ''}`;
   document.getElementById('canChiText').textContent = `Ngày ${cc.dayCC} • Năm ${cc.yearCC}`;
+  renderShiftForDate(dateObj);
 }
 
 function renderMonthCalendar() {
   const y = viewMonthDate.getFullYear();
   const m = viewMonthDate.getMonth();
   document.getElementById('calMonthTitle').textContent = `Tháng ${m + 1} • ${y}`;
+
+  const st = getShiftState();
+  const code = st.defaultCode || "A1";
+  const notes = st.notes || {};
 
   const grid = document.getElementById('calGrid');
   grid.innerHTML = "";
@@ -689,12 +962,14 @@ function renderMonthCalendar() {
 
     const lunar = convertSolar2Lunar(cellDate.getDate(), cellDate.getMonth() + 1, cellDate.getFullYear());
     const isToday = cellDate.toDateString() === today.toDateString();
+    const hasNote = Boolean(notes[toDateKey(cellDate)]);
 
     const cell = document.createElement('div');
     cell.className = `cal-cell${isMuted ? ' muted' : ''}${isToday ? ' today' : ''}`;
     cell.innerHTML = `
       <span class="s-num">${cellDate.getDate()}</span>
       <span class="l-num">${lunar.day === 1 ? `1/${lunar.month}` : lunar.day}</span>
+      <span class="shift-dot">${hasNote ? '•' : ''}${code}</span>
     `;
     cell.onclick = () => {
       selectedDate = cellDate;
@@ -712,74 +987,128 @@ function changeMonth(delta) {
 
 renderDayCard(selectedDate);
 
-/* ================= 3. ĐỊNH VỊ GPS TRÊN BẢN ĐỒ VN & THỜI TIẾT ================= */
-function updateMapPin(lat, lon) {
-  // Quy đổi tọa độ Việt Nam (lat: 8.5 -> 23.4, lon: 102.1 -> 109.5) lên khung SVG
-  const normY = Math.min(92, Math.max(8, ((23.4 - lat) / (23.4 - 8.5)) * 84 + 7));
-  const normX = Math.min(72, Math.max(26, ((lon - 102.1) / (109.5 - 102.1)) * 42 + 27));
-  const pin = document.getElementById('gpsPin');
-  pin.style.left = `${normX}%`;
-  pin.style.top = `${normY}%`;
+/* ================= 4. ĐỊNH VỊ GPS & THỜI TIẾT ================= */
+const CACHE_KEY = "lich_viet_widget_cache_v1";
+
+function saveCache(patch) {
+  try {
+    const prev = JSON.parse(localStorage.getItem(CACHE_KEY) || "{}");
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ ...prev, ...patch, ts: Date.now() }));
+  } catch (e) {}
 }
 
-async function fetchWeatherAndPlace(lat, lon) {
-  updateMapPin(lat, lon);
+function loadCache() {
   try {
-    // 1. Lấy thời tiết thực tế từ Open-Meteo (miễn phí, không cần API key)
+    return JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+  } catch (e) {
+    return null;
+  }
+}
+
+function updateMapPin(lat, lon) {
+  const clampedLat = Math.min(23.4, Math.max(8.5, lat));
+  const clampedLon = Math.min(109.5, Math.max(102.1, lon));
+  const topPct = ((23.4 - clampedLat) / (23.4 - 8.5)) * 78 + 8;
+  const leftPct = ((clampedLon - 102.1) / (109.5 - 102.1)) * 34 + 30;
+  const pin = document.getElementById('gpsPin');
+  pin.style.left = `${leftPct}%`;
+  pin.style.top = `${topPct}%`;
+}
+
+function applyWeatherUI({ temp, hum, code, tMax, tMin, timeStr }) {
+  document.getElementById('tempNow').textContent = `${temp}°`;
+  document.getElementById('weatherSub').textContent = `${tMax}°/${tMin}° • Độ ẩm ${hum}%`;
+
+  let desc = "Trời quang nắng đẹp", fx = "sun";
+  if ([51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99].includes(code)) {
+    desc = "Có mưa rào / Mưa";
+    fx = "rain";
+  } else if ([2, 3, 45, 48].includes(code)) {
+    desc = "Nhiều mây";
+    fx = "cloud";
+  }
+  document.getElementById('weatherCond').textContent = desc;
+  setWeatherEffect(fx);
+  if (timeStr) {
+    document.getElementById('subStatus').textContent = `Cập nhật ${timeStr}`;
+  }
+}
+
+async function fetchWeatherOnly(lat, lon) {
+  try {
     const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto`;
     const wRes = await fetch(wUrl);
+    if (!wRes.ok) throw new Error("Weather HTTP error");
     const wData = await wRes.json();
 
-    const temp = Math.round(wData.current.temperature_2m);
-    const hum = wData.current.relative_humidity_2m;
-    const code = wData.current.weather_code;
-    const tMax = Math.round(wData.daily.temperature_2m_max[0]);
-    const tMin = Math.round(wData.daily.temperature_2m_min[0]);
-
-    document.getElementById('tempNow').textContent = `${temp}°`;
-    document.getElementById('weatherSub').textContent = `${tMax}°/${tMin}° • Độ ẩm ${hum}%`;
-
-    let desc = "Trời quang nắng đẹp", fx = "sun";
-    if ([51,53,55,61,63,65,80,81,82,95,96,99].includes(code)) {
-      desc = "Có mưa rào / Mưa";
-      fx = "rain";
-    } else if ([2,3,45,48].includes(code)) {
-      desc = "Nhiều mây";
-      fx = "cloud";
+    const payload = {
+      temp: Math.round(wData.current.temperature_2m),
+      hum: wData.current.relative_humidity_2m,
+      code: wData.current.weather_code,
+      tMax: Math.round(wData.daily.temperature_2m_max[0]),
+      tMin: Math.round(wData.daily.temperature_2m_min[0]),
+      timeStr: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
+    };
+    applyWeatherUI(payload);
+    saveCache({ weather: payload, lat, lon });
+  } catch (e) {
+    const cached = loadCache();
+    if (cached && cached.weather) {
+      applyWeatherUI(cached.weather);
+      document.getElementById('subStatus').textContent = `Bộ nhớ đệm (${cached.weather.timeStr || "gần nhất"})`;
+    } else {
+      document.getElementById('weatherCond').textContent = "Chờ kết nối mạng";
+      document.getElementById('subStatus').textContent = "Chạm vị trí để làm mới";
     }
-    document.getElementById('weatherCond').textContent = desc;
-    setWeatherEffect(fx);
+  }
+}
 
-    // 2. Lấy tên phường/quận/thành phố
+async function fetchPlaceOnly(lat, lon) {
+  try {
     const gUrl = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&accept-language=vi`;
     const gRes = await fetch(gUrl);
+    if (!gRes.ok) throw new Error("Geo HTTP error");
     const gData = await gRes.json();
     const addr = gData.address || {};
-    const place = addr.suburb || addr.quarter || addr.city_district || addr.town || addr.city || addr.state || "Việt Nam";
+    const place = addr.city || addr.town || addr.county || addr.state || addr.suburb || "Việt Nam";
     document.getElementById('locationText').textContent = `📍 ${place}`;
-    document.getElementById('subStatus').textContent = `Định vị GPS • Cập nhật trực tiếp`;
-  } catch (e) {
-    document.getElementById('weatherCond').textContent = "Không tải được mạng";
+    saveCache({ place, lat, lon });
+  } catch (e) {}
+}
+
+function runForCoords(lat, lon, labelFallback) {
+  if (labelFallback) {
+    document.getElementById('locationText').textContent = `📍 ${labelFallback}`;
   }
+  updateMapPin(lat, lon);
+  fetchWeatherOnly(lat, lon);
+  fetchPlaceOnly(lat, lon);
 }
 
 function initLocationAndWeather() {
+  const cached = loadCache();
+  if (cached && cached.lat && cached.lon) {
+    if (cached.place) {
+      document.getElementById('locationText').textContent = `📍 ${cached.place}`;
+    }
+    updateMapPin(cached.lat, cached.lon);
+    if (cached.weather) applyWeatherUI(cached.weather);
+  } else {
+    runForCoords(10.8231, 106.6297, "TP. Hồ Chí Minh");
+  }
+
   if ("geolocation" in navigator) {
     navigator.geolocation.getCurrentPosition(
-      pos => fetchWeatherAndPlace(pos.coords.latitude, pos.coords.longitude),
+      pos => runForCoords(pos.coords.latitude, pos.coords.longitude),
       () => {
-        // Fallback mặc định TP.HCM nếu từ chối quyền vị trí
-        document.getElementById('locationText').textContent = "📍 TP. Hồ Chí Minh";
-        fetchWeatherAndPlace(10.8506, 106.7719);
+        if (!cached) runForCoords(10.8231, 106.6297, "TP. Hồ Chí Minh");
       },
-      { enableHighAccuracy: true, timeout: 8000 }
+      { enableHighAccuracy: false, timeout: 6000, maximumAge: 300000 }
     );
-  } else {
-    fetchWeatherAndPlace(10.8506, 106.7719);
   }
 }
 
-/* ================= 4. HIỆU ỨNG MƯA / NẮNG / MÂY TOÀN KHUNG HÌNH ================= */
+/* ================= 5. HIỆU ỨNG MƯA / NẮNG / MÂY TOÀN KHUNG HÌNH ================= */
 const canvas = document.getElementById('weatherCanvas');
 const ctx = canvas.getContext('2d');
 let currentFx = 'sun';
@@ -836,7 +1165,6 @@ function setWeatherEffect(type) {
   }
 }
 
-let sunAngle = 0;
 function animateWeather() {
   const w = canvas.parentElement.clientWidth;
   const h = canvas.parentElement.clientHeight;
@@ -870,7 +1198,6 @@ function animateWeather() {
       if (c.x - c.r > w) c.x = -c.r;
     }
   } else if (currentFx === 'sun') {
-    sunAngle += 0.004;
     const glow = ctx.createRadialGradient(w * 0.85, 20, 10, w * 0.85, 20, w * 0.85);
     glow.addColorStop(0, 'rgba(251, 191, 36, 0.28)');
     glow.addColorStop(0.5, 'rgba(245, 158, 11, 0.08)');
