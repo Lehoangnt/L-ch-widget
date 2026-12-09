@@ -11,87 +11,22 @@
     --sky-bg: linear-gradient(155deg, #38bdf8 0%, #0284c7 52%, #075985 100%);
     --glass-bg: rgba(7, 47, 84, 0.36);
     --glass-border: rgba(255, 255, 255, 0.34);
-    --card-inner: rgba(255, 255, 255, 0.14);
     --text-main: #ffffff;
     --text-sub: rgba(240, 249, 255, 0.86);
     --accent: #fbbf24;
     --accent-soft: rgba(251, 191, 36, 0.24);
-    --shift-bg: rgba(255, 255, 255, 0.16);
-    --shift-border: rgba(255, 255, 255, 0.32);
     --page-bg: radial-gradient(circle at 78% 14%, #7dd3fc 0%, #0284c7 42%, #082f49 100%);
   }
 
-  body.wx-clear {
-    --page-bg: radial-gradient(circle at 78% 14%, #7dd3fc 0%, #0284c7 42%, #082f49 100%);
-    --sky-bg: linear-gradient(155deg, #38bdf8 0%, #0284c7 52%, #075985 100%);
-    --glass-bg: rgba(7, 47, 84, 0.34);
-    --glass-border: rgba(255, 255, 255, 0.35);
-    --card-inner: rgba(255, 255, 255, 0.14);
-  }
-
-  body.wx-partly-cloudy {
-    --page-bg: radial-gradient(circle at 75% 15%, #93c5fd 0%, #0369a1 45%, #0f172a 100%);
-    --sky-bg: linear-gradient(155deg, #60a5fa 0%, #0284c7 54%, #1e3a8a 100%);
-    --glass-bg: rgba(12, 46, 82, 0.4);
-    --glass-border: rgba(255, 255, 255, 0.28);
-    --card-inner: rgba(255, 255, 255, 0.12);
-  }
-
-  body.wx-cloudy {
-    --page-bg: radial-gradient(circle at 50% 10%, #94a3b8 0%, #334155 55%, #0f172a 100%);
-    --sky-bg: linear-gradient(160deg, #64748b 0%, #475569 52%, #1e293b 100%);
-    --glass-bg: rgba(15, 23, 42, 0.5);
-    --glass-border: rgba(255, 255, 255, 0.22);
-    --card-inner: rgba(255, 255, 255, 0.1);
-  }
-
-  body.wx-clear-night {
-    --page-bg: radial-gradient(circle at 78% 14%, #3730a3 0%, #0f172a 55%, #020617 100%);
-    --sky-bg: linear-gradient(155deg, #1e1b4b 0%, #0f172a 55%, #020617 100%);
-    --glass-bg: rgba(11, 18, 36, 0.52);
-    --glass-border: rgba(165, 180, 252, 0.28);
-    --card-inner: rgba(255, 255, 255, 0.08);
-  }
-
-  body.wx-cloudy-night {
-    --page-bg: radial-gradient(circle at 60% 12%, #1e293b 0%, #0f172a 58%, #020617 100%);
-    --sky-bg: linear-gradient(160deg, #1e293b 0%, #0f172a 56%, #040814 100%);
-    --glass-bg: rgba(9, 14, 28, 0.58);
-    --glass-border: rgba(148, 163, 184, 0.22);
-    --card-inner: rgba(255, 255, 255, 0.07);
-  }
-
-  body.wx-fog {
-    --page-bg: radial-gradient(circle at 50% 15%, #cbd5e1 0%, #475569 58%, #1e293b 100%);
-    --sky-bg: linear-gradient(160deg, #94a3b8 0%, #64748b 55%, #334155 100%);
-    --glass-bg: rgba(30, 41, 59, 0.52);
-    --glass-border: rgba(241, 245, 249, 0.28);
-    --card-inner: rgba(255, 255, 255, 0.11);
-  }
-
-  body.wx-drizzle {
-    --page-bg: radial-gradient(circle at 60% 12%, #64748b 0%, #1e3a5f 55%, #090d16 100%);
-    --sky-bg: linear-gradient(160deg, #4b6584 0%, #2c4c6e 55%, #132238 100%);
-    --glass-bg: rgba(12, 25, 44, 0.55);
-    --glass-border: rgba(186, 230, 253, 0.25);
-    --card-inner: rgba(255, 255, 255, 0.09);
-  }
-
-  body.wx-rain {
-    --page-bg: radial-gradient(circle at 60% 10%, #475569 0%, #1e293b 55%, #090d16 100%);
-    --sky-bg: linear-gradient(160deg, #334155 0%, #1e293b 55%, #0f172a 100%);
-    --glass-bg: rgba(10, 15, 28, 0.6);
-    --glass-border: rgba(186, 230, 253, 0.22);
-    --card-inner: rgba(255, 255, 255, 0.08);
-  }
-
-  body.wx-thunder {
-    --page-bg: radial-gradient(circle at 60% 10%, #312e81 0%, #1e1b4b 52%, #070912 100%);
-    --sky-bg: linear-gradient(160deg, #27274a 0%, #17172e 55%, #090b16 100%);
-    --glass-bg: rgba(9, 11, 24, 0.65);
-    --glass-border: rgba(253, 224, 71, 0.28);
-    --card-inner: rgba(255, 255, 255, 0.08);
-  }
+  body.wx-clear { --page-bg: radial-gradient(circle at 78% 14%, #7dd3fc 0%, #0284c7 42%, #082f49 100%); --sky-bg: linear-gradient(155deg, #38bdf8 0%, #0284c7 52%, #075985 100%); --glass-bg: rgba(7, 47, 84, 0.34); --glass-border: rgba(255, 255, 255, 0.35); }
+  body.wx-partly-cloudy { --page-bg: radial-gradient(circle at 75% 15%, #93c5fd 0%, #0369a1 45%, #0f172a 100%); --sky-bg: linear-gradient(155deg, #60a5fa 0%, #0284c7 54%, #1e3a8a 100%); --glass-bg: rgba(12, 46, 82, 0.4); --glass-border: rgba(255, 255, 255, 0.28); }
+  body.wx-cloudy { --page-bg: radial-gradient(circle at 50% 10%, #94a3b8 0%, #334155 55%, #0f172a 100%); --sky-bg: linear-gradient(160deg, #64748b 0%, #475569 52%, #1e293b 100%); --glass-bg: rgba(15, 23, 42, 0.5); --glass-border: rgba(255, 255, 255, 0.22); }
+  body.wx-clear-night { --page-bg: radial-gradient(circle at 78% 14%, #3730a3 0%, #0f172a 55%, #020617 100%); --sky-bg: linear-gradient(155deg, #1e1b4b 0%, #0f172a 55%, #020617 100%); --glass-bg: rgba(11, 18, 36, 0.52); --glass-border: rgba(165, 180, 252, 0.28); }
+  body.wx-cloudy-night { --page-bg: radial-gradient(circle at 60% 12%, #1e293b 0%, #0f172a 58%, #020617 100%); --sky-bg: linear-gradient(160deg, #1e293b 0%, #0f172a 56%, #040814 100%); --glass-bg: rgba(9, 14, 28, 0.58); --glass-border: rgba(148, 163, 184, 0.22); }
+  body.wx-fog { --page-bg: radial-gradient(circle at 50% 15%, #cbd5e1 0%, #475569 58%, #1e293b 100%); --sky-bg: linear-gradient(160deg, #94a3b8 0%, #64748b 55%, #334155 100%); --glass-bg: rgba(30, 41, 59, 0.52); --glass-border: rgba(241, 245, 249, 0.28); }
+  body.wx-drizzle { --page-bg: radial-gradient(circle at 60% 12%, #64748b 0%, #1e3a5f 55%, #090d16 100%); --sky-bg: linear-gradient(160deg, #4b6584 0%, #2c4c6e 55%, #132238 100%); --glass-bg: rgba(12, 25, 44, 0.55); --glass-border: rgba(186, 230, 253, 0.25); }
+  body.wx-rain { --page-bg: radial-gradient(circle at 60% 10%, #475569 0%, #1e293b 55%, #090d16 100%); --sky-bg: linear-gradient(160deg, #334155 0%, #1e293b 55%, #0f172a 100%); --glass-bg: rgba(10, 15, 28, 0.6); --glass-border: rgba(186, 230, 253, 0.22); }
+  body.wx-thunder { --page-bg: radial-gradient(circle at 60% 10%, #312e81 0%, #1e1b4b 52%, #070912 100%); --sky-bg: linear-gradient(160deg, #27274a 0%, #17172e 55%, #090b16 100%); --glass-bg: rgba(9, 11, 24, 0.65); --glass-border: rgba(253, 224, 71, 0.28); }
 
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
@@ -140,565 +75,118 @@
     z-index: 2;
   }
 
-  .widget-content {
-    position: relative;
-    z-index: 3;
-  }
+  .widget-content { position: relative; z-index: 3; }
 
-  .top-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
+  .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .greeting-box h2 { font-size: 16px; font-weight: 700; letter-spacing: -0.2px; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25); }
+  .greeting-box p { font-size: 11px; color: var(--text-sub); margin-top: 2px; }
 
-  .greeting-box h2 {
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.2px;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
-  }
+  .top-right { display: flex; align-items: center; gap: 7px; }
+  .mode-switch { display: flex; background: rgba(15, 23, 42, 0.35); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px; padding: 2px; }
+  .mode-btn { border: none; background: transparent; color: var(--text-sub); font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px; cursor: pointer; transition: 0.2s; }
+  .mode-btn.active { background: var(--accent); color: #0f172a; font-weight: 700; }
 
-  .greeting-box p {
-    font-size: 11px;
-    color: var(--text-sub);
-    margin-top: 2px;
-  }
-
-  .top-right {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-
-  .mode-switch {
-    display: flex;
-    background: rgba(15, 23, 42, 0.35);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 999px;
-    padding: 2px;
-  }
-
-  .mode-btn {
-    border: none;
-    background: transparent;
-    color: var(--text-sub);
-    font-size: 11px;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-
-  .mode-btn.active {
-    background: var(--accent);
-    color: #0f172a;
-    font-weight: 700;
-  }
-
-  .live-clock {
-    font-size: 20px;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.5px;
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
-  }
+  .live-clock { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.5px; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25); }
 
   .shift-strip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    background: rgba(15, 23, 42, 0.28);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 18px;
-    padding: 9px 12px;
-    margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: rgba(15, 23, 42, 0.28); border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px; padding: 9px 12px; margin-bottom: 10px;
   }
 
-  .shift-info {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    min-width: 0;
-  }
-
+  .shift-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
   .shift-badge {
-    background: rgba(148, 163, 184, 0.28);
-    color: #f1f5f9;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 0.3px;
-    padding: 4px 9px;
-    border-radius: 999px;
-    white-space: nowrap;
+    background: rgba(148, 163, 184, 0.28); color: #f1f5f9; border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.3px; padding: 4px 9px; border-radius: 999px; white-space: nowrap;
   }
+  .shift-badge.is-day { background: rgba(56, 189, 248, 0.26); color: #7dd3fc; border-color: rgba(125, 211, 252, 0.35); }
+  .shift-badge.is-night { background: rgba(96, 165, 250, 0.24); color: #93c5fd; border-color: rgba(147, 197, 253, 0.35); }
+  .shift-text { font-size: 12.5px; font-weight: 600; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .shift-edit-btn { border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(30, 41, 59, 0.65); color: #f8fafc; font-size: 11px; font-weight: 700; padding: 5px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
 
-  .shift-badge.is-day {
-    background: rgba(56, 189, 248, 0.26);
-    color: #7dd3fc;
-    border-color: rgba(125, 211, 252, 0.35);
-  }
+  .middle-grid { display: grid; grid-template-columns: 1.28fr 1.16fr; gap: 10px; align-items: stretch; }
+  .middle-grid.month-mode { grid-template-columns: 1fr; }
 
-  .shift-badge.is-night {
-    background: rgba(96, 165, 250, 0.24);
-    color: #93c5fd;
-    border-color: rgba(147, 197, 253, 0.35);
-  }
+  .panel { background: rgba(15, 23, 42, 0.28); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 22px; padding: 12px; }
 
-  .shift-text {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #e2e8f0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  .day-hero { display: flex; align-items: center; gap: 11px; margin-bottom: 9px; }
+  .big-solar { font-size: 46px; font-weight: 800; line-height: 1; color: #fff; text-shadow: 0 3px 14px rgba(0, 0, 0, 0.25); }
+  .day-meta .weekday { font-size: 13.5px; font-weight: 700; color: #fef08a; }
+  .day-meta .month-year { font-size: 11.5px; color: var(--text-sub); margin-top: 2px; }
+  .day-meta .lunar-badge { display: inline-block; margin-top: 5px; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 8px; background: var(--accent-soft); color: #fef9c3; }
 
-  .shift-edit-btn {
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background: rgba(30, 41, 59, 0.65);
-    color: #f8fafc;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 5px 11px;
-    border-radius: 999px;
-    cursor: pointer;
-    white-space: nowrap;
-  }
+  .lunar-details { font-size: 11.5px; line-height: 1.5; color: var(--text-sub); border-top: 1px dashed rgba(255, 255, 255, 0.22); padding-top: 8px; }
+  .lunar-details strong { color: #ffffff; font-weight: 600; }
 
-  .middle-grid {
-    display: grid;
-    grid-template-columns: 1.28fr 1.16fr;
-    gap: 10px;
-    align-items: stretch;
-  }
-
-  .middle-grid.month-mode {
-    grid-template-columns: 1fr;
-  }
-
-  .panel {
-    background: rgba(15, 23, 42, 0.28);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 22px;
-    padding: 12px;
-  }
-
-  .day-hero {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    margin-bottom: 9px;
-  }
-
-  .big-solar {
-    font-size: 46px;
-    font-weight: 800;
-    line-height: 1;
-    color: #fff;
-    text-shadow: 0 3px 14px rgba(0, 0, 0, 0.25);
-  }
-
-  .day-meta .weekday {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #fef08a;
-  }
-
-  .day-meta .month-year {
-    font-size: 11.5px;
-    color: var(--text-sub);
-    margin-top: 2px;
-  }
-
-  .day-meta .lunar-badge {
-    display: inline-block;
-    margin-top: 5px;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 3px 8px;
-    border-radius: 8px;
-    background: var(--accent-soft);
-    color: #fef9c3;
-  }
-
-  .lunar-details {
-    font-size: 11.5px;
-    line-height: 1.5;
-    color: var(--text-sub);
-    border-top: 1px dashed rgba(255, 255, 255, 0.22);
-    padding-top: 8px;
-  }
-
-  .lunar-details strong {
-    color: #ffffff;
-    font-weight: 600;
-  }
-
-  .map-panel {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-  }
+  .map-panel { display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
 
   .vn-map-wrap {
-    position: relative;
-    width: 100%;
-    height: 178px;
-    border-radius: 16px;
-    background:
-      radial-gradient(ellipse at 26% 52%, rgba(56, 189, 248, 0.22) 0%, transparent 60%),
-      linear-gradient(155deg, #0b4a78 0%, #062b4d 55%, #031528 100%);
-    border: 1px solid rgba(186, 230, 253, 0.26);
-    overflow: hidden;
-    box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.48);
+    position: relative; width: 100%; height: 178px; border-radius: 16px;
+    background: radial-gradient(ellipse at 26% 52%, rgba(56, 189, 248, 0.22) 0%, transparent 60%), linear-gradient(155deg, #0b4a78 0%, #062b4d 55%, #031528 100%);
+    border: 1px solid rgba(186, 230, 253, 0.26); overflow: hidden; box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.48);
   }
 
-  .vn-map-svg {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    display: block;
-    z-index: 1;
-  }
+  .vn-map-svg { position: relative; width: 100%; height: 100%; display: block; z-index: 1; }
+  .vn-landmass { fill: #ffffff; stroke: rgba(224, 242, 254, 0.9); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 4px 10px rgba(0, 8, 20, 0.55)); }
+  .vn-island { fill: #ffffff; stroke: rgba(224, 242, 254, 0.8); stroke-width: 0.65; }
+  .vn-archipelago-dot { fill: #ffffff; opacity: 0.96; }
+  .island-label { fill: #7dd3fc; font-size: 6.8px; font-weight: 700; letter-spacing: 0.35px; text-anchor: middle; }
+  .island-label-sub { fill: #bae6fd; font-size: 5.2px; font-weight: 600; letter-spacing: 0.25px; text-anchor: middle; opacity: 0.88; }
 
-  .vn-landmass {
-    fill: #ffffff;
-    stroke: rgba(224, 242, 254, 0.9);
-    stroke-width: 0.9;
-    stroke-linejoin: round;
-    stroke-linecap: round;
-    filter: drop-shadow(0 4px 10px rgba(0, 8, 20, 0.55));
-  }
-
-  .vn-island {
-    fill: #ffffff;
-    stroke: rgba(224, 242, 254, 0.8);
-    stroke-width: 0.65;
-  }
-
-  .vn-archipelago-dot {
-    fill: #ffffff;
-    opacity: 0.96;
-  }
-
-  .island-label {
-    fill: #7dd3fc;
-    font-size: 6.8px;
-    font-weight: 700;
-    letter-spacing: 0.35px;
-    text-anchor: middle;
-  }
-
-  .island-label-sub {
-    fill: #bae6fd;
-    font-size: 5.2px;
-    font-weight: 600;
-    letter-spacing: 0.25px;
-    text-anchor: middle;
-    opacity: 0.88;
-  }
-
-  .gps-pin-layer {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 3;
-  }
-
-  .gps-pin-wrap {
-    position: absolute;
-    transform: translate(-50%, -84%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .gps-pulse {
-    position: absolute;
-    bottom: 2px;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: rgba(239, 68, 68, 0.35);
-    animation: pinPulse 2s infinite;
-  }
-
-  @keyframes pinPulse {
-    0% { transform: scale(0.65); opacity: 0.9; }
-    100% { transform: scale(1.75); opacity: 0; }
-  }
-
-  .gps-pin-icon {
-    position: relative;
-    width: 16px;
-    height: 22px;
-    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.6));
-  }
+  .gps-pin-layer { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+  .gps-pin-wrap { position: absolute; transform: translate(-50%, -84%); display: flex; flex-direction: column; align-items: center; }
+  .gps-pulse { position: absolute; bottom: 2px; width: 18px; height: 18px; border-radius: 50%; background: rgba(239, 68, 68, 0.35); animation: pinPulse 2s infinite; }
+  @keyframes pinPulse { 0% { transform: scale(0.65); opacity: 0.9; } 100% { transform: scale(1.75); opacity: 0; } }
+  .gps-pin-icon { position: relative; width: 16px; height: 22px; filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.6)); }
 
   .location-tag {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 11px;
-    font-weight: 600;
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.16);
-    padding: 4px 8px;
-    border-radius: 999px;
-    max-width: 100%;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    cursor: pointer;
-    margin-top: 6px;
+    display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #ffffff;
+    background: rgba(255, 255, 255, 0.16); padding: 4px 8px; border-radius: 999px; max-width: 100%;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; margin-top: 6px;
   }
 
-  .month-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 4px;
-    margin-bottom: 12px;
-  }
+  .month-header { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; margin-bottom: 12px; }
+  .month-nav-btn { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(30, 41, 59, 0.6); color: #cbd5e1; cursor: pointer; font-size: 15px; line-height: 1; }
+  .month-title { font-size: 15px; font-weight: 700; letter-spacing: -0.2px; color: #f8fafc; }
 
-  .month-nav-btn {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background: rgba(30, 41, 59, 0.6);
-    color: #cbd5e1;
-    cursor: pointer;
-    font-size: 15px;
-    line-height: 1;
-  }
-
-  .month-title {
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: -0.2px;
-    color: #f8fafc;
-  }
-
-  .cal-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 3px;
-    text-align: center;
-  }
-
-  .cal-wd {
-    font-size: 10.5px;
-    font-weight: 700;
-    color: rgba(203, 213, 225, 0.65);
-    padding-bottom: 7px;
-  }
-
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
+  .cal-wd { font-size: 10.5px; font-weight: 700; color: rgba(203, 213, 225, 0.65); padding-bottom: 7px; }
   .cal-wd.sun { color: #f87171; }
 
-  .cal-cell {
-    padding: 6px 1px;
-    border-radius: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background 0.15s ease;
-  }
+  .cal-cell { padding: 6px 1px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: background 0.15s ease; }
+  .cal-cell:hover { background: rgba(255, 255, 255, 0.08); }
+  .cal-cell.muted { opacity: 0.34; }
+  .cal-cell.selected:not(.today) { background: rgba(255, 255, 255, 0.1); outline: 1px solid rgba(255, 255, 255, 0.18); }
+  .cal-cell.today { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; box-shadow: 0 4px 12px rgba(234, 88, 12, 0.42); }
+  .cal-cell .s-num { font-size: 14.5px; font-weight: 700; line-height: 1.15; color: #f8fafc; }
+  .cal-cell .l-num { font-size: 9.5px; font-weight: 500; color: rgba(203, 213, 225, 0.72); margin-top: 2px; line-height: 1.1; }
+  .cal-cell.today .l-num { color: rgba(255, 255, 255, 0.92); }
+  .cal-cell .shift-tag { font-size: 9.5px; font-weight: 600; margin-top: 2.5px; line-height: 1.15; }
+  .cal-cell .shift-tag.st-day, .cal-cell .shift-tag.st-night { color: #38bdf8; font-weight: 700; }
+  .cal-cell .shift-tag.st-off { color: rgba(148, 163, 184, 0.78); font-weight: 500; }
+  .cal-cell .shift-tag.st-off-strong { color: #cbd5e1; font-weight: 700; }
+  .cal-cell.today .shift-tag { color: #fef08a; }
 
-  .cal-cell:hover {
-    background: rgba(255, 255, 255, 0.08);
-  }
-
-  .cal-cell.muted {
-    opacity: 0.34;
-  }
-
-  .cal-cell.selected:not(.today) {
-    background: rgba(255, 255, 255, 0.1);
-    outline: 1px solid rgba(255, 255, 255, 0.18);
-  }
-
-  .cal-cell.today {
-    background: linear-gradient(135deg, #f59e0b, #ea580c);
-    color: #fff;
-    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.42);
-  }
-
-  .cal-cell .s-num {
-    font-size: 14.5px;
-    font-weight: 700;
-    line-height: 1.15;
-    color: #f8fafc;
-  }
-
-  .cal-cell .l-num {
-    font-size: 9.5px;
-    font-weight: 500;
-    color: rgba(203, 213, 225, 0.72);
-    margin-top: 2px;
-    line-height: 1.1;
-  }
-
-  .cal-cell.today .l-num {
-    color: rgba(255, 255, 255, 0.92);
-  }
-
-  .cal-cell .shift-tag {
-    font-size: 9.5px;
-    font-weight: 600;
-    margin-top: 2.5px;
-    line-height: 1.15;
-  }
-
-  .cal-cell .shift-tag.st-day,
-  .cal-cell .shift-tag.st-night {
-    color: #38bdf8;
-    font-weight: 700;
-  }
-
-  .cal-cell .shift-tag.st-off {
-    color: rgba(148, 163, 184, 0.78);
-    font-weight: 500;
-  }
-
-  .cal-cell .shift-tag.st-off-strong {
-    color: #cbd5e1;
-    font-weight: 700;
-  }
-
-  .cal-cell.today .shift-tag {
-    color: #fef08a;
-  }
-
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(2, 6, 23, 0.72);
-    backdrop-filter: blur(8px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    z-index: 50;
-  }
-
-  .modal-box {
-    width: 100%;
-    max-width: 375px;
-    background: #0f172a;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 22px;
-    padding: 16px;
-    color: #f8fafc;
-  }
-
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+  .modal-box { width: 100%; max-width: 375px; background: #0f172a; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 22px; padding: 16px; color: #f8fafc; }
   .modal-box h3 { font-size: 15px; margin-bottom: 10px; }
   .field-row { margin-bottom: 9px; }
   .field-row label { display: block; font-size: 11px; color: #cbd5e1; margin-bottom: 3px; }
-  .field-row input, .field-row select {
-    width: 100%;
-    padding: 7px 10px;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(255, 255, 255, 0.08);
-    color: #fff;
-    font-size: 12px;
-  }
-
-  .modal-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-    margin-top: 12px;
-  }
-
-  .btn-sec, .btn-pri {
-    border: none;
-    border-radius: 10px;
-    padding: 7px 12px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
+  .field-row input, .field-row select { width: 100%; padding: 7px 10px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 12px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+  .btn-sec, .btn-pri { border: none; border-radius: 10px; padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
   .btn-sec { background: rgba(255, 255, 255, 0.12); color: #e2e8f0; }
   .btn-pri { background: var(--accent); color: #0f172a; }
 
-  .weather-bar {
-    margin-top: 10px;
-    background: rgba(15, 23, 42, 0.28);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 18px;
-    padding: 10px 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
+  .weather-bar { margin-top: 10px; background: rgba(15, 23, 42, 0.28); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 18px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .weather-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .temp-now { font-size: 28px; font-weight: 800; line-height: 1; flex-shrink: 0; }
+  .weather-desc { font-size: 11px; color: var(--text-sub); line-height: 1.35; min-width: 0; }
+  .weather-desc strong { display: block; color: #fff; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  .weather-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
-
-  .temp-now {
-    font-size: 28px;
-    font-weight: 800;
-    line-height: 1;
-    flex-shrink: 0;
-  }
-
-  .weather-desc {
-    font-size: 11px;
-    color: var(--text-sub);
-    line-height: 1.35;
-    min-width: 0;
-  }
-
-  .weather-desc strong {
-    display: block;
-    color: #fff;
-    font-size: 12px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .wx-quick-pills {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    flex-shrink: 0;
-  }
-
-  .wx-pill {
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background: rgba(15, 23, 42, 0.35);
-    color: rgba(241, 245, 249, 0.85);
-    font-size: 10.5px;
-    font-weight: 600;
-    padding: 5px 8px;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: 0.15s;
-  }
-
-  .wx-pill.active {
-    background: #38bdf8;
-    color: #062238;
-    border-color: #7dd3fc;
-    font-weight: 700;
-  }
+  .wx-quick-pills { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .wx-pill { border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(15, 23, 42, 0.35); color: rgba(241, 245, 249, 0.85); font-size: 10.5px; font-weight: 600; padding: 5px 8px; border-radius: 10px; cursor: pointer; transition: 0.15s; }
+  .wx-pill.active { background: #38bdf8; color: #062238; border-color: #7dd3fc; font-weight: 700; }
 
   .hidden { display: none !important; }
 </style>
@@ -752,7 +240,6 @@
       <div class="panel map-panel">
         <div class="vn-map-wrap" id="vnMapWrap">
           <svg class="vn-map-svg" viewBox="0 0 220 260" preserveAspectRatio="xMidYMid meet">
-            <!-- Đường bờ biển & biên giới Việt Nam sát hình dáng thực tế -->
             <path class="vn-landmass" d="
               M 22 10
               L 27 8 L 32 11 L 37 9 L 42 13 L 48 11 L 54 14 L 59 10 L 65 13
@@ -769,53 +256,30 @@
               L 52 92 L 47 85 L 44 77 L 42 69 L 39 61 L 35 53 L 31 45
               L 27 37 L 23 29 L 20 21 L 19 14 Z
             " />
-
-            <!-- Quần đảo Cát Bà / Cô Tô -->
             <circle class="vn-island" cx="92" cy="54" r="1.4" />
             <circle class="vn-island" cx="96" cy="51" r="1.1" />
-
-            <!-- Đảo Lý Sơn & Cù Lao Chàm -->
             <circle class="vn-island" cx="105" cy="135" r="1.2" />
             <circle class="vn-island" cx="106" cy="122" r="1.0" />
-
-            <!-- Đảo Phú Quốc -->
             <ellipse class="vn-island" cx="44" cy="212" rx="2.8" ry="4.6" transform="rotate(-16 44 212)" />
-
-            <!-- Côn Đảo -->
             <ellipse class="vn-island" cx="85" cy="233" rx="2.0" ry="1.2" transform="rotate(-12 85 233)" />
 
             <g id="geojsonOverlayLayer"></g>
 
-            <!-- Quần đảo Hoàng Sa -->
             <text class="island-label-sub" x="164" y="102">QUẦN ĐẢO</text>
             <text class="island-label" x="164" y="110">HOÀNG SA</text>
             <g class="vn-archipelago-dot">
-              <circle cx="152" cy="115" r="1.15" />
-              <circle cx="156" cy="113" r="1.35" />
-              <circle cx="160" cy="115" r="1.1" />
-              <circle cx="164" cy="114" r="1.4" />
-              <circle cx="168" cy="116" r="1.1" />
-              <circle cx="172" cy="118" r="1.25" />
-              <circle cx="158" cy="119" r="1.0" />
-              <circle cx="165" cy="120" r="1.1" />
+              <circle cx="152" cy="115" r="1.15" /><circle cx="156" cy="113" r="1.35" /><circle cx="160" cy="115" r="1.1" />
+              <circle cx="164" cy="114" r="1.4" /><circle cx="168" cy="116" r="1.1" /><circle cx="172" cy="118" r="1.25" />
+              <circle cx="158" cy="119" r="1.0" /><circle cx="165" cy="120" r="1.1" />
             </g>
 
-            <!-- Quần đảo Trường Sa -->
             <text class="island-label-sub" x="165" y="176">QUẦN ĐẢO</text>
             <text class="island-label" x="165" y="184">TRƯỜNG SA</text>
             <g class="vn-archipelago-dot">
-              <circle cx="144" cy="189" r="1.1" />
-              <circle cx="151" cy="193" r="1.25" />
-              <circle cx="159" cy="190" r="1.15" />
-              <circle cx="167" cy="195" r="1.35" />
-              <circle cx="175" cy="192" r="1.1" />
-              <circle cx="182" cy="198" r="1.2" />
-              <circle cx="154" cy="202" r="1.15" />
-              <circle cx="163" cy="205" r="1.3" />
-              <circle cx="172" cy="204" r="1.1" />
-              <circle cx="179" cy="209" r="1.25" />
-              <circle cx="158" cy="213" r="1.1" />
-              <circle cx="168" cy="215" r="1.15" />
+              <circle cx="144" cy="189" r="1.1" /><circle cx="151" cy="193" r="1.25" /><circle cx="159" cy="190" r="1.15" />
+              <circle cx="167" cy="195" r="1.35" /><circle cx="175" cy="192" r="1.1" /><circle cx="182" cy="198" r="1.2" />
+              <circle cx="154" cy="202" r="1.15" /><circle cx="163" cy="205" r="1.3" /><circle cx="172" cy="204" r="1.1" />
+              <circle cx="179" cy="209" r="1.25" /><circle cx="158" cy="213" r="1.1" /><circle cx="168" cy="215" r="1.15" />
             </g>
           </svg>
 
@@ -865,7 +329,6 @@
   </div>
 </div>
 
-<!-- Modal chọn chế độ ca & ghi chú ngày -->
 <div class="modal-backdrop hidden" id="shiftModal">
   <div class="modal-box">
     <h3>Lịch Ca Làm Việc</h3>
@@ -897,7 +360,10 @@
 </div>
 
 <script>
-/* ================= 1. DỮ LIỆU LỊCH CA INTEL (MONTHS_DB + FIXED_USER_DAYS) ================= */
+/* Dán GeoJSON (Polygon / MultiPolygon / FeatureCollection) vào đây nếu muốn nhúng thẳng offline */
+const EMBEDDED_VN_GEOJSON = null;
+
+/* ================= 1. DỮ LIỆU LỊCH CA ================= */
 const FIXED_USER_DAYS = {
   "2026-11-29": { status: "OFF", label: "NGHỈ" },
   "2027-01-01": { status: "OFF", label: "NGHỈ" },
@@ -1017,36 +483,30 @@ const MONTHS_DB = {
 
 let viewMonthDate = new Date();
 let selectedDate = new Date();
+const SHIFT_PREF_KEY = "lich_intel_widget_pref_v3";
 
 function toDateKey(d) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-const SHIFT_PREF_KEY = "lich_intel_widget_pref_v3";
-
 function getShiftPref() {
   try {
     const raw = JSON.parse(localStorage.getItem(SHIFT_PREF_KEY) || "{}");
-    return {
-      mode: raw.mode || "MY_A1",
-      notes: raw.notes || {}
-    };
+    return { mode: raw.mode || "MY_A1", notes: raw.notes || {} };
   } catch (e) {
     return { mode: "MY_A1", notes: {} };
   }
 }
 
 function saveShiftPref(next) {
-  try {
-    localStorage.setItem(SHIFT_PREF_KEY, JSON.stringify(next));
-  } catch (e) {}
+  try { localStorage.setItem(SHIFT_PREF_KEY, JSON.stringify(next)); } catch (e) {}
 }
 
 function matchesSubteam(codeStr, target) {
   if (!codeStr) return false;
   if (codeStr === target) return true;
-  if (target === "AC4" && (codeStr === "AC4" || codeStr === "A1" || codeStr === "A2" || codeStr === "A3")) return true;
-  if (target === "BD4" && (codeStr === "BD4" || codeStr === "B1" || codeStr === "B2" || codeStr === "B3")) return true;
+  if (target === "AC4" && ["AC4", "A1", "A2", "A3"].includes(codeStr)) return true;
+  if (target === "BD4" && ["BD4", "B1", "B2", "B3"].includes(codeStr)) return true;
   return false;
 }
 
@@ -1054,7 +514,6 @@ function getDayShiftInfo(dateObj, pref) {
   const key = toDateKey(dateObj);
   const note = (pref.notes && pref.notes[key]) || "";
   const fixedOff = FIXED_USER_DAYS[key];
-
   const ym = `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}`;
   const db = MONTHS_DB[ym];
   const idx = dateObj.getDate() - 1;
@@ -1063,62 +522,34 @@ function getDayShiftInfo(dateObj, pref) {
     return { badge: "NGHỈ", badgeTone: "", title: `Chưa có dữ liệu tháng ${ym}`, cellLabel: "Nghỉ", cellStyle: "st-off", note };
   }
 
-  const dC = db.dayC[idx] || "";
-  const dHT = db.dayHT[idx] || "";
-  const nC = db.nightC[idx] || "";
-  const nHT = db.nightHT[idx] || "";
+  const dC = db.dayC[idx] || "", dHT = db.dayHT[idx] || "", nC = db.nightC[idx] || "", nHT = db.nightHT[idx] || "";
   const mode = pref.mode;
 
   if (mode === "MY_A1") {
-    if (fixedOff) {
-      return {
-        badge: "NGHỈ",
-        badgeTone: "",
-        title: "Nghỉ ca (A1 / A123)",
-        cellLabel: fixedOff.label || "NGHỈ",
-        cellStyle: "st-off-strong",
-        note
-      };
-    }
+    if (fixedOff) return { badge: "NGHỈ", badgeTone: "", title: "Nghỉ ca (A1 / A123)", cellLabel: fixedOff.label || "NGHỈ", cellStyle: "st-off-strong", note };
     const hasDay = (dC === "A123") || matchesSubteam(dHT, "A1");
     const hasNight = (nC === "A123") || matchesSubteam(nHT, "A1");
-
-    if (hasDay && hasNight) {
-      return { badge: "N+Đ", badgeTone: "is-day", title: "Ca Ngày & Đêm (A1 / A123)", cellLabel: "Ngày+Đêm", cellStyle: "st-day", note };
-    }
-    if (hasDay) {
-      return { badge: "NGÀY", badgeTone: "is-day", title: `Ca Ngày (${dC} • ${dHT})`, cellLabel: "Ngày", cellStyle: "st-day", note };
-    }
-    if (hasNight) {
-      return { badge: "ĐÊM", badgeTone: "is-night", title: `Ca Đêm (${nC} • ${nHT})`, cellLabel: "Đêm", cellStyle: "st-night", note };
-    }
+    if (hasDay && hasNight) return { badge: "N+Đ", badgeTone: "is-day", title: "Ca Ngày & Đêm (A1 / A123)", cellLabel: "Ngày+Đêm", cellStyle: "st-day", note };
+    if (hasDay) return { badge: "NGÀY", badgeTone: "is-day", title: `Ca Ngày (${dC} • ${dHT})`, cellLabel: "Ngày", cellStyle: "st-day", note };
+    if (hasNight) return { badge: "ĐÊM", badgeTone: "is-night", title: `Ca Đêm (${nC} • ${nHT})`, cellLabel: "Đêm", cellStyle: "st-night", note };
     return { badge: "NGHỈ", badgeTone: "", title: "Nghỉ ca (A1 / A123)", cellLabel: "Nghỉ", cellStyle: "st-off", note };
   }
 
   if (mode === "ALL_SHIFTS") {
-    const nowHour = new Date().getHours();
-    const isNowDay = nowHour >= 6 && nowHour < 18;
-    return {
-      badge: isNowDay ? `${dC}•${dHT}` : `${nC}•${nHT}`,
-      badgeTone: isNowDay ? "is-day" : "is-night",
-      title: `Ngày: ${dC}/${dHT} • Đêm: ${nC}/${nHT}`,
-      cellLabel: `${dHT}/${nHT}`,
-      cellStyle: "st-day",
-      note
-    };
+    const h = new Date().getHours();
+    const isNowDay = h >= 6 && h < 18;
+    return { badge: isNowDay ? `${dC}•${dHT}` : `${nC}•${nHT}`, badgeTone: isNowDay ? "is-day" : "is-night", title: `Ngày: ${dC}/${dHT} • Đêm: ${nC}/${nHT}`, cellLabel: `${dHT}/${nHT}`, cellStyle: "st-day", note };
   }
 
   if (["A123", "B123", "C123", "D123"].includes(mode)) {
-    const isD = dC === mode;
-    const isN = nC === mode;
+    const isD = dC === mode, isN = nC === mode;
     if (isD && isN) return { badge: mode, badgeTone: "is-day", title: `${mode} • Ngày + Đêm`, cellLabel: "N+Đ", cellStyle: "st-day", note };
     if (isD) return { badge: `${mode} N`, badgeTone: "is-day", title: `${mode} • Ca Ngày (${dHT})`, cellLabel: "Ngày", cellStyle: "st-day", note };
     if (isN) return { badge: `${mode} Đ`, badgeTone: "is-night", title: `${mode} • Ca Đêm (${nHT})`, cellLabel: "Đêm", cellStyle: "st-night", note };
     return { badge: "NGHỈ", badgeTone: "", title: `Nghỉ (${mode}) • Trực: N ${dC} / Đ ${nC}`, cellLabel: "Nghỉ", cellStyle: "st-off", note };
   }
 
-  const isD = matchesSubteam(dHT, mode);
-  const isN = matchesSubteam(nHT, mode);
+  const isD = matchesSubteam(dHT, mode), isN = matchesSubteam(nHT, mode);
   if (isD && isN) return { badge: mode, badgeTone: "is-day", title: `${mode} • Ngày + Đêm`, cellLabel: "N+Đ", cellStyle: "st-day", note };
   if (isD) return { badge: `${mode} N`, badgeTone: "is-day", title: `${mode} • Ca Ngày (${dC})`, cellLabel: "Ngày", cellStyle: "st-day", note };
   if (isN) return { badge: `${mode} Đ`, badgeTone: "is-night", title: `${mode} • Ca Đêm (${nC})`, cellLabel: "Đêm", cellStyle: "st-night", note };
@@ -1126,9 +557,7 @@ function getDayShiftInfo(dateObj, pref) {
 }
 
 function renderShiftForDate(dateObj) {
-  const pref = getShiftPref();
-  const info = getDayShiftInfo(dateObj, pref);
-
+  const info = getDayShiftInfo(dateObj, getShiftPref());
   const badgeEl = document.getElementById('shiftCodeBadge');
   badgeEl.textContent = info.badge;
   badgeEl.className = `shift-badge${info.badgeTone ? ' ' + info.badgeTone : ''}`;
@@ -1143,9 +572,7 @@ function openShiftModal() {
   document.getElementById('shiftModal').classList.remove('hidden');
 }
 
-function closeShiftModal() {
-  document.getElementById('shiftModal').classList.add('hidden');
-}
+function closeShiftModal() { document.getElementById('shiftModal').classList.add('hidden'); }
 
 function saveShiftConfig() {
   const pref = getShiftPref();
@@ -1153,24 +580,17 @@ function saveShiftConfig() {
   const noteText = document.getElementById('dayCustomNoteInput').value.trim();
   const notes = { ...(pref.notes || {}) };
   const key = toDateKey(selectedDate);
-  if (noteText) notes[key] = noteText;
-  else delete notes[key];
-
+  if (noteText) notes[key] = noteText; else delete notes[key];
   saveShiftPref({ mode, notes });
   closeShiftModal();
   renderShiftForDate(selectedDate);
-  if (!document.getElementById('monthViewWrap').classList.contains('hidden')) {
-    renderMonthCalendar();
-  }
+  if (!document.getElementById('monthViewWrap').classList.contains('hidden')) renderMonthCalendar();
 }
 
 /* ================= 2. ĐỒNG HỒ & CHUYỂN CHẾ ĐỘ ================= */
 function updateClock() {
   const now = new Date();
-  const hh = String(now.getHours()).padStart(2, '0');
-  const mm = String(now.getMinutes()).padStart(2, '0');
-  document.getElementById('clockText').textContent = `${hh}:${mm}`;
-
+  document.getElementById('clockText').textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
   const h = now.getHours();
   let greet = "Buổi tối an lành";
   if (h >= 5 && h < 11) greet = "Buổi sáng năng lượng";
@@ -1191,57 +611,38 @@ function setMode(mode) {
   if (!isDay) renderMonthCalendar();
 }
 
-/* ================= 3. THUẬT TOÁN ÂM LỊCH VIỆT NAM ================= */
+/* ================= 3. ÂM LỊCH VIỆT NAM ================= */
 function jdFromDate(dd, mm, yy) {
-  const a = Math.floor((14 - mm) / 12);
-  const y = yy + 4800 - a;
-  const m = mm + 12 * a - 3;
+  const a = Math.floor((14 - mm) / 12), y = yy + 4800 - a, m = mm + 12 * a - 3;
   let jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
-  if (jd < 2299161) {
-    jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32083;
-  }
+  if (jd < 2299161) jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32083;
   return jd;
 }
 
 function getNewMoonDay(k, timeZone) {
-  const T = k / 1236.85;
-  const T2 = T * T, T3 = T2 * T;
-  const dr = Math.PI / 180;
+  const T = k / 1236.85, T2 = T * T, T3 = T2 * T, dr = Math.PI / 180;
   let Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
   Jd1 += 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
   const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
   const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
   const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
-  let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
-  C1 -= 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr);
-  C1 -= 0.0004 * Math.sin(dr * 3 * Mpr);
-  C1 += 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
-  C1 -= 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
-  C1 -= 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
-  C1 += 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
-  const deltat = (T < -11)
-    ? (0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3)
-    : (-0.000278 + 0.000265 * T + 0.000262 * T2);
-  const JdNew = Jd1 + C1 - deltat;
-  return Math.floor(JdNew + 0.5 + timeZone / 24);
+  let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M) - 0.4068 * Math.sin(Mpr * dr) - 0.0161 * Math.sin(dr * 2 * Mpr) - 0.0004 * Math.sin(dr * 3 * Mpr) + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr)) - 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M)) - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr)) + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+  const deltat = (T < -11) ? (0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3) : (-0.000278 + 0.000265 * T + 0.000262 * T2);
+  return Math.floor(Jd1 + C1 - deltat + 0.5 + timeZone / 24);
 }
 
 function getSunLongitude(jdn, timeZone) {
-  const T = (jdn - 2451545.5 - timeZone / 24) / 36525;
-  const T2 = T * T;
-  const dr = Math.PI / 180;
+  const T = (jdn - 2451545.5 - timeZone / 24) / 36525, T2 = T * T, dr = Math.PI / 180;
   const M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
   const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
-  let DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
-  DL += (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+  let DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M) + (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
   let L = (L0 + DL) * dr;
   L -= Math.PI * 2 * Math.floor(L / (Math.PI * 2));
   return Math.floor(L / Math.PI * 6);
 }
 
 function getLunarMonth11(yy, timeZone) {
-  const off = jdFromDate(31, 12, yy) - 2415021;
-  const k = Math.floor(off / 29.530588853);
+  const k = Math.floor((jdFromDate(31, 12, yy) - 2415021) / 29.530588853);
   let nm = getNewMoonDay(k, timeZone);
   if (getSunLongitude(nm, timeZone) >= 9) nm = getNewMoonDay(k - 1, timeZone);
   return nm;
@@ -1250,11 +651,7 @@ function getLunarMonth11(yy, timeZone) {
 function getLeapMonthOffset(a11, timeZone) {
   const k = Math.floor((a11 - 2415021.076998695) / 29.530588853 + 0.5);
   let last = 0, i = 1, arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
-  do {
-    last = arc;
-    i++;
-    arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
-  } while (arc !== last && i < 14);
+  do { last = arc; i++; arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone); } while (arc !== last && i < 14);
   return i - 1;
 }
 
@@ -1263,26 +660,14 @@ function convertSolar2Lunar(dd, mm, yy, timeZone = 7) {
   const k = Math.floor((dayNumber - 2415021.076998695) / 29.530588853);
   let monthStart = getNewMoonDay(k + 1, timeZone);
   if (monthStart > dayNumber) monthStart = getNewMoonDay(k, timeZone);
-  let a11 = getLunarMonth11(yy, timeZone);
-  let b11 = a11;
-  let lunarYear;
-  if (a11 >= monthStart) {
-    lunarYear = yy;
-    a11 = getLunarMonth11(yy - 1, timeZone);
-  } else {
-    lunarYear = yy + 1;
-    b11 = getLunarMonth11(yy + 1, timeZone);
-  }
-  const lunarDay = dayNumber - monthStart + 1;
-  const diff = Math.floor((monthStart - a11) / 29);
-  let lunarLeap = 0;
-  let lunarMonth = diff + 11;
+  let a11 = getLunarMonth11(yy, timeZone), b11 = a11, lunarYear;
+  if (a11 >= monthStart) { lunarYear = yy; a11 = getLunarMonth11(yy - 1, timeZone); }
+  else { lunarYear = yy + 1; b11 = getLunarMonth11(yy + 1, timeZone); }
+  const lunarDay = dayNumber - monthStart + 1, diff = Math.floor((monthStart - a11) / 29);
+  let lunarLeap = 0, lunarMonth = diff + 11;
   if (b11 - a11 > 365) {
     const leapMonthDiff = getLeapMonthOffset(a11, timeZone);
-    if (diff >= leapMonthDiff) {
-      lunarMonth = diff + 10;
-      if (diff === leapMonthDiff) lunarLeap = 1;
-    }
+    if (diff >= leapMonthDiff) { lunarMonth = diff + 10; if (diff === leapMonthDiff) lunarLeap = 1; }
   }
   if (lunarMonth > 12) lunarMonth -= 12;
   if (lunarMonth >= 11 && diff < 4) lunarYear -= 1;
@@ -1293,35 +678,25 @@ const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân",
 const CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
 const THU = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
 
-function getCanChiInfo(lunar) {
+function renderDayCard(dateObj) {
+  const d = dateObj.getDate(), m = dateObj.getMonth() + 1, y = dateObj.getFullYear();
+  const lunar = convertSolar2Lunar(d, m, y);
   const yearCC = `${CAN[(lunar.year + 6) % 10]} ${CHI[(lunar.year + 8) % 12]}`;
   const dayCC = `${CAN[(lunar.jd + 9) % 10]} ${CHI[(lunar.jd + 1) % 12]}`;
-  return { yearCC, dayCC };
-}
-
-function renderDayCard(dateObj) {
-  const d = dateObj.getDate();
-  const m = dateObj.getMonth() + 1;
-  const y = dateObj.getFullYear();
-  const lunar = convertSolar2Lunar(d, m, y);
-  const cc = getCanChiInfo(lunar);
 
   document.getElementById('solarDay').textContent = d;
   document.getElementById('weekdayText').textContent = THU[dateObj.getDay()];
   document.getElementById('monthYearText').textContent = `Tháng ${m} / ${y}`;
   document.getElementById('lunarShortText').textContent = `ÂL: ${lunar.day}/${lunar.month}${lunar.leap ? ' nhuận' : ''}`;
   document.getElementById('lunarFullText').textContent = `Mùng ${lunar.day} tháng ${lunar.month}${lunar.leap ? ' (Nhuận)' : ''}`;
-  document.getElementById('canChiText').textContent = `Ngày ${cc.dayCC} • Năm ${cc.yearCC}`;
+  document.getElementById('canChiText').textContent = `Ngày ${dayCC} • Năm ${yearCC}`;
   renderShiftForDate(dateObj);
 }
 
 function renderMonthCalendar() {
-  const y = viewMonthDate.getFullYear();
-  const m = viewMonthDate.getMonth();
+  const y = viewMonthDate.getFullYear(), m = viewMonthDate.getMonth();
   document.getElementById('calMonthTitle').textContent = `Tháng ${m + 1} • ${y}`;
-
-  const pref = getShiftPref();
-  const grid = document.getElementById('calGrid');
+  const pref = getShiftPref(), grid = document.getElementById('calGrid');
   grid.innerHTML = "";
   ["T2", "T3", "T4", "T5", "T6", "T7", "CN"].forEach((w, idx) => {
     const el = document.createElement('div');
@@ -1333,22 +708,13 @@ function renderMonthCalendar() {
   const firstDay = new Date(y, m, 1);
   let startOffset = firstDay.getDay() - 1;
   if (startOffset < 0) startOffset = 6;
-
-  const daysInMonth = new Date(y, m + 1, 0).getDate();
-  const prevMonthDays = new Date(y, m, 0).getDate();
-  const today = new Date();
+  const daysInMonth = new Date(y, m + 1, 0).getDate(), prevMonthDays = new Date(y, m, 0).getDate(), today = new Date();
 
   for (let i = 0; i < 42; i++) {
     let cellDate, isMuted = false;
-    if (i < startOffset) {
-      cellDate = new Date(y, m - 1, prevMonthDays - startOffset + i + 1);
-      isMuted = true;
-    } else if (i >= startOffset + daysInMonth) {
-      cellDate = new Date(y, m + 1, i - startOffset - daysInMonth + 1);
-      isMuted = true;
-    } else {
-      cellDate = new Date(y, m, i - startOffset + 1);
-    }
+    if (i < startOffset) { cellDate = new Date(y, m - 1, prevMonthDays - startOffset + i + 1); isMuted = true; }
+    else if (i >= startOffset + daysInMonth) { cellDate = new Date(y, m + 1, i - startOffset - daysInMonth + 1); isMuted = true; }
+    else { cellDate = new Date(y, m, i - startOffset + 1); }
 
     const lunar = convertSolar2Lunar(cellDate.getDate(), cellDate.getMonth() + 1, cellDate.getFullYear());
     const isToday = cellDate.toDateString() === today.toDateString();
@@ -1359,183 +725,80 @@ function renderMonthCalendar() {
 
     const cell = document.createElement('div');
     cell.className = `cal-cell${isMuted ? ' muted' : ''}${isToday ? ' today' : ''}${isSelected ? ' selected' : ''}`;
-    cell.innerHTML = `
-      <span class="s-num">${cellDate.getDate()}</span>
-      <span class="l-num">${lunarLabel}</span>
-      <span class="shift-tag ${sInfo.cellStyle}">${statusText}</span>
-    `;
-    cell.onclick = () => {
-      selectedDate = cellDate;
-      renderDayCard(selectedDate);
-      renderMonthCalendar();
-    };
+    cell.innerHTML = `<span class="s-num">${cellDate.getDate()}</span><span class="l-num">${lunarLabel}</span><span class="shift-tag ${sInfo.cellStyle}">${statusText}</span>`;
+    cell.onclick = () => { selectedDate = cellDate; renderDayCard(selectedDate); renderMonthCalendar(); };
     grid.appendChild(cell);
   }
 }
 
-function changeMonth(delta) {
-  viewMonthDate = new Date(viewMonthDate.getFullYear(), viewMonthDate.getMonth() + delta, 1);
-  renderMonthCalendar();
-}
-
+function changeMonth(delta) { viewMonthDate = new Date(viewMonthDate.getFullYear(), viewMonthDate.getMonth() + delta, 1); renderMonthCalendar(); }
 renderDayCard(selectedDate);
 renderMonthCalendar();
 
-/* ================= 4. GHIM TỌA ĐỘ GPS THỰC TẾ + GEOJSON OVERLAY ================= */
-const MAP_BOUNDS = {
-  minLon: 102.0,
-  maxLon: 115.5,
-  minLat: 8.2,
-  maxLat: 23.5,
-  svgW: 220,
-  svgH: 260
-};
-
+/* ================= 4. GHIM GPS & GEOJSON ================= */
+const MAP_BOUNDS = { minLon: 102.0, maxLon: 115.5, minLat: 8.2, maxLat: 23.5, svgW: 220, svgH: 260 };
 function latLonToSvg(lat, lon) {
-  const x = ((lon - MAP_BOUNDS.minLon) / (MAP_BOUNDS.maxLon - MAP_BOUNDS.minLon)) * MAP_BOUNDS.svgW;
-  const y = ((MAP_BOUNDS.maxLat - lat) / (MAP_BOUNDS.maxLat - MAP_BOUNDS.minLat)) * MAP_BOUNDS.svgH;
-  return { x, y };
+  return {
+    x: ((lon - MAP_BOUNDS.minLon) / (MAP_BOUNDS.maxLon - MAP_BOUNDS.minLon)) * MAP_BOUNDS.svgW,
+    y: ((MAP_BOUNDS.maxLat - lat) / (MAP_BOUNDS.maxLat - MAP_BOUNDS.minLat)) * MAP_BOUNDS.svgH
+  };
 }
-
 function updateMapPin(lat, lon) {
   const pin = document.getElementById('gpsPinWrap');
   if (!pin) return;
   const pt = latLonToSvg(lat, lon);
-  const leftPct = Math.max(8, Math.min(92, (pt.x / MAP_BOUNDS.svgW) * 100));
-  const topPct = Math.max(8, Math.min(92, (pt.y / MAP_BOUNDS.svgH) * 100));
-  pin.style.left = `${leftPct.toFixed(1)}%`;
-  pin.style.top = `${topPct.toFixed(1)}%`;
+  pin.style.left = `${Math.max(8, Math.min(92, (pt.x / MAP_BOUNDS.svgW) * 100)).toFixed(1)}%`;
+  pin.style.top = `${Math.max(8, Math.min(92, (pt.y / MAP_BOUNDS.svgH) * 100)).toFixed(1)}%`;
 }
 
-(function tryLoadGeoJsonOverlay() {
+function renderGeoJsonData(data) {
   const target = document.getElementById('geojsonOverlayLayer');
-  if (!target) return;
+  if (!target || !data) return;
+  target.innerHTML = "";
+  const ns = 'http://www.w3.org/2000/svg', coordsList = [];
+  function collectRings(geom) {
+    if (!geom) return;
+    if (geom.type === 'Polygon') coordsList.push(...geom.coordinates);
+    else if (geom.type === 'MultiPolygon') geom.coordinates.forEach(p => coordsList.push(...p));
+    else if (geom.type === 'Feature') collectRings(geom.geometry);
+    else if (geom.type === 'FeatureCollection') geom.features.forEach(f => collectRings(f.geometry));
+  }
+  collectRings(data);
+  coordsList.forEach(ring => {
+    if (!Array.isArray(ring) || ring.length < 2) return;
+    const dStr = ring.map(([lon, lat], idx) => {
+      const pt = latLonToSvg(lat, lon);
+      return `${idx === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`;
+    }).join(' ') + ' Z';
+    const pathEl = document.createElementNS(ns, 'path');
+    pathEl.setAttribute('d', dStr);
+    pathEl.setAttribute('fill', '#ffffff');
+    pathEl.setAttribute('stroke', 'rgba(2, 132, 199, 0.45)');
+    pathEl.setAttribute('stroke-width', '0.55');
+    target.appendChild(pathEl);
+  });
+}
 
-  fetch('./vietnam-34-provinces.geojson')
-    .then((res) => {
-      if (!res.ok) throw new Error('No GeoJSON');
-      return res.json();
-    })
-    .then((data) => {
-      const ns = 'http://www.w3.org/2000/svg';
-      const coordsList = [];
-
-      function collectRings(geom) {
-        if (!geom) return;
-        if (geom.type === 'Polygon') coordsList.push(...geom.coordinates);
-        else if (geom.type === 'MultiPolygon') geom.coordinates.forEach(p => coordsList.push(...p));
-        else if (geom.type === 'Feature') collectRings(geom.geometry);
-        else if (geom.type === 'FeatureCollection') geom.features.forEach(f => collectRings(f.geometry));
-      }
-
-      collectRings(data);
-      coordsList.forEach((ring) => {
-        if (!Array.isArray(ring) || ring.length < 2) return;
-        const dStr = ring.map(([lon, lat], idx) => {
-          const pt = latLonToSvg(lat, lon);
-          return `${idx === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`;
-        }).join(' ') + ' Z';
-
-        const pathEl = document.createElementNS(ns, 'path');
-        pathEl.setAttribute('d', dStr);
-        pathEl.setAttribute('fill', '#ffffff');
-        pathEl.setAttribute('stroke', 'rgba(2, 132, 199, 0.45)');
-        pathEl.setAttribute('stroke-width', '0.55');
-        target.appendChild(pathEl);
-      });
-    })
-    .catch(() => {});
+(function initGeoJsonLayer() {
+  if (EMBEDDED_VN_GEOJSON) { renderGeoJsonData(EMBEDDED_VN_GEOJSON); return; }
+  fetch('./vietnam-34-provinces.geojson').then(r => r.ok ? r.json() : null).then(d => d && renderGeoJsonData(d)).catch(() => {});
 })();
 
-/* ================= 5. ĐỊNH VỊ GPS & THỜI TIẾT NGÀY + ĐÊM ================= */
+/* ================= 5. GPS & THỜI TIẾT ================= */
 const CACHE_KEY = "lich_viet_widget_cache_v1";
-
-function saveCache(patch) {
-  try {
-    const prev = JSON.parse(localStorage.getItem(CACHE_KEY) || "{}");
-    localStorage.setItem(CACHE_KEY, JSON.stringify({ ...prev, ...patch, ts: Date.now() }));
-  } catch (e) {}
-}
-
-function loadCache() {
-  try {
-    return JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
-  } catch (e) {
-    return null;
-  }
-}
-
-function resolveIsDaytime(apiIsDay) {
-  const h = new Date().getHours();
-  if (h >= 19 || h < 5) return false;
-  if (h >= 7 && h < 17) return true;
-  return apiIsDay !== false;
-}
+function saveCache(patch) { try { const prev = JSON.parse(localStorage.getItem(CACHE_KEY) || "{}"); localStorage.setItem(CACHE_KEY, JSON.stringify({ ...prev, ...patch, ts: Date.now() })); } catch (e) {} }
+function loadCache() { try { return JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); } catch (e) { return null; } }
+function resolveIsDaytime(apiIsDay) { const h = new Date().getHours(); if (h >= 19 || h < 5) return false; if (h >= 7 && h < 17) return true; return apiIsDay !== false; }
 
 function mapWmoToState(code, isDay = true) {
-  if (code === 0) {
-    return isDay
-      ? { desc: "Trời quang nắng đẹp", theme: "clear", fx: "sun", pill: "sun" }
-      : { desc: "Đêm quang trăng sao", theme: "clear-night", fx: "moon-stars", pill: "sun" };
-  }
-  if (code === 1 || code === 2) {
-    if (isDay) {
-      return {
-        desc: code === 1 ? "Ít mây, nắng nhẹ" : "Có mây rải rác",
-        theme: "partly-cloudy",
-        fx: "partly-cloud",
-        pill: "cloud"
-      };
-    }
-    return {
-      desc: code === 1 ? "Đêm ít mây, có sao" : "Đêm có mây rải rác",
-      theme: "cloudy-night",
-      fx: "night-cloud",
-      pill: "cloud"
-    };
-  }
-  if (code === 3) {
-    return isDay
-      ? { desc: "Nhiều mây u ám", theme: "cloudy", fx: "cloud", pill: "cloud" }
-      : { desc: "Đêm nhiều mây", theme: "cloudy-night", fx: "night-cloud", pill: "cloud" };
-  }
-  if (code === 45 || code === 48) {
-    return {
-      desc: code === 48 ? "Sương mù đóng băng" : (isDay ? "Sương mù dày" : "Sương mù đêm"),
-      theme: "fog",
-      fx: "fog",
-      pill: "cloud"
-    };
-  }
-  if ([51, 53, 55, 56, 57].includes(code)) {
-    return {
-      desc: isDay ? "Mưa phùn nhẹ" : "Mưa phùn ban đêm",
-      theme: "drizzle",
-      fx: "drizzle",
-      pill: "rain"
-    };
-  }
-  if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) {
-    const base = [65, 82].includes(code) ? "Mưa rào lớn" : ([61, 80].includes(code) ? "Mưa rào nhẹ" : "Có mưa");
-    return {
-      desc: isDay ? base : `${base} đêm`,
-      theme: "rain",
-      fx: isDay ? "rain" : "rain-night",
-      pill: "rain"
-    };
-  }
-  if ([95, 96, 99].includes(code)) {
-    const base = code >= 96 ? "Dông kèm mưa đá" : "Mưa dông sấm sét";
-    return {
-      desc: isDay ? base : `${base} ban đêm`,
-      theme: "thunder",
-      fx: "thunder",
-      pill: "rain"
-    };
-  }
-  return isDay
-    ? { desc: "Trời quang nắng đẹp", theme: "clear", fx: "sun", pill: "sun" }
-    : { desc: "Đêm quang trăng sao", theme: "clear-night", fx: "moon-stars", pill: "sun" };
+  if (code === 0) return isDay ? { desc: "Trời quang nắng đẹp", theme: "clear", fx: "sun", pill: "sun" } : { desc: "Đêm quang trăng sao", theme: "clear-night", fx: "moon-stars", pill: "sun" };
+  if (code === 1 || code === 2) return isDay ? { desc: code === 1 ? "Ít mây, nắng nhẹ" : "Có mây rải rác", theme: "partly-cloudy", fx: "partly-cloud", pill: "cloud" } : { desc: code === 1 ? "Đêm ít mây, có sao" : "Đêm có mây rải rác", theme: "cloudy-night", fx: "night-cloud", pill: "cloud" };
+  if (code === 3) return isDay ? { desc: "Nhiều mây u ám", theme: "cloudy", fx: "cloud", pill: "cloud" } : { desc: "Đêm nhiều mây", theme: "cloudy-night", fx: "night-cloud", pill: "cloud" };
+  if (code === 45 || code === 48) return { desc: code === 48 ? "Sương mù đóng băng" : (isDay ? "Sương mù dày" : "Sương mù đêm"), theme: "fog", fx: "fog", pill: "cloud" };
+  if ([51, 53, 55, 56, 57].includes(code)) return { desc: isDay ? "Mưa phùn nhẹ" : "Mưa phùn ban đêm", theme: "drizzle", fx: "drizzle", pill: "rain" };
+  if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) { const base = [65, 82].includes(code) ? "Mưa rào lớn" : ([61, 80].includes(code) ? "Mưa rào nhẹ" : "Có mưa"); return { desc: isDay ? base : `${base} đêm`, theme: "rain", fx: isDay ? "rain" : "rain-night", pill: "rain" }; }
+  if ([95, 96, 99].includes(code)) { const base = code >= 96 ? "Dông kèm mưa đá" : "Mưa dông sấm sét"; return { desc: isDay ? base : `${base} ban đêm`, theme: "thunder", fx: "thunder", pill: "rain" }; }
+  return isDay ? { desc: "Trời quang nắng đẹp", theme: "clear", fx: "sun", pill: "sun" } : { desc: "Đêm quang trăng sao", theme: "clear-night", fx: "moon-stars", pill: "sun" };
 }
 
 function syncPillActive(pillKey) {
@@ -1546,69 +809,42 @@ function syncPillActive(pillKey) {
 
 function applyQuickWeather(type) {
   const isDay = resolveIsDaytime(true);
-  if (type === 'rain') {
-    setWeatherState('rain', isDay ? 'rain' : 'rain-night');
-    document.getElementById('weatherCond').textContent = 'Có mưa rào';
-  } else if (type === 'sun') {
-    setWeatherState(isDay ? 'clear' : 'clear-night', isDay ? 'sun' : 'moon-stars');
-    document.getElementById('weatherCond').textContent = isDay ? 'Trời quang nắng đẹp' : 'Đêm quang trăng sao';
-  } else {
-    setWeatherState(isDay ? 'partly-cloudy' : 'cloudy-night', isDay ? 'partly-cloud' : 'night-cloud');
-    document.getElementById('weatherCond').textContent = isDay ? 'Có mây rải rác' : 'Đêm có mây rải rác';
-  }
+  if (type === 'rain') { setWeatherState('rain', isDay ? 'rain' : 'rain-night'); document.getElementById('weatherCond').textContent = 'Có mưa rào'; }
+  else if (type === 'sun') { setWeatherState(isDay ? 'clear' : 'clear-night', isDay ? 'sun' : 'moon-stars'); document.getElementById('weatherCond').textContent = isDay ? 'Trời quang nắng đẹp' : 'Đêm quang trăng sao'; }
+  else { setWeatherState(isDay ? 'partly-cloudy' : 'cloudy-night', isDay ? 'partly-cloud' : 'night-cloud'); document.getElementById('weatherCond').textContent = isDay ? 'Có mây rải rác' : 'Đêm có mây rải rác'; }
   syncPillActive(type);
 }
 
 function applyWeatherUI({ temp, hum, code, isDay = true, tMax, tMin, timeStr }) {
   document.getElementById('tempNow').textContent = `${temp}°`;
   document.getElementById('weatherSub').textContent = `${tMax}°/${tMin}° • Độ ẩm ${hum}%`;
-
-  const dayFlag = resolveIsDaytime(isDay);
-  const state = mapWmoToState(code, dayFlag);
+  const state = mapWmoToState(code, resolveIsDaytime(isDay));
   document.getElementById('weatherCond').textContent = state.desc;
   setWeatherState(state.theme, state.fx);
   syncPillActive(state.pill);
-  if (timeStr) {
-    document.getElementById('subStatus').textContent = `Cập nhật ${timeStr}`;
-  }
+  if (timeStr) document.getElementById('subStatus').textContent = `Cập nhật ${timeStr}`;
 }
 
 async function fetchWeatherOnly(lat, lon) {
   try {
-    const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&timezone=auto`;
-    const wRes = await fetch(wUrl);
-    if (!wRes.ok) throw new Error("Weather HTTP error");
-    const wData = await wRes.json();
-
-    const payload = {
-      temp: Math.round(wData.current.temperature_2m),
-      hum: wData.current.relative_humidity_2m,
-      code: wData.current.weather_code,
-      isDay: wData.current.is_day === 1,
-      tMax: Math.round(wData.daily.temperature_2m_max[0]),
-      tMin: Math.round(wData.daily.temperature_2m_min[0]),
-      timeStr: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
-    };
+    const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&timezone=auto`);
+    if (!res.ok) throw new Error();
+    const wData = await res.json();
+    const payload = { temp: Math.round(wData.current.temperature_2m), hum: wData.current.relative_humidity_2m, code: wData.current.weather_code, isDay: wData.current.is_day === 1, tMax: Math.round(wData.daily.temperature_2m_max[0]), tMin: Math.round(wData.daily.temperature_2m_min[0]), timeStr: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) };
     applyWeatherUI(payload);
     saveCache({ weather: payload, lat, lon });
   } catch (e) {
     const cached = loadCache();
-    if (cached && cached.weather) {
-      applyWeatherUI(cached.weather);
-      document.getElementById('subStatus').textContent = `Bộ nhớ đệm (${cached.weather.timeStr || "gần nhất"})`;
-    } else {
-      document.getElementById('weatherCond').textContent = "Chờ kết nối mạng";
-      document.getElementById('subStatus').textContent = "Chạm vị trí để làm mới";
-    }
+    if (cached && cached.weather) { applyWeatherUI(cached.weather); document.getElementById('subStatus').textContent = `Bộ nhớ đệm (${cached.weather.timeStr || "gần nhất"})`; }
+    else { document.getElementById('weatherCond').textContent = "Chờ kết nối mạng"; document.getElementById('subStatus').textContent = "Chạm vị trí để làm mới"; }
   }
 }
 
 async function fetchPlaceOnly(lat, lon) {
   try {
-    const gUrl = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&accept-language=vi`;
-    const gRes = await fetch(gUrl);
-    if (!gRes.ok) throw new Error("Geo HTTP error");
-    const gData = await gRes.json();
+    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&accept-language=vi`);
+    if (!res.ok) throw new Error();
+    const gData = await res.json();
     const addr = gData.address || {};
     const place = addr.city || addr.town || addr.county || addr.state || addr.suburb || "Việt Nam";
     document.getElementById('locationText').textContent = `📍 ${place}`;
@@ -1617,9 +853,7 @@ async function fetchPlaceOnly(lat, lon) {
 }
 
 function runForCoords(lat, lon, labelFallback) {
-  if (labelFallback) {
-    document.getElementById('locationText').textContent = `📍 ${labelFallback}`;
-  }
+  if (labelFallback) document.getElementById('locationText').textContent = `📍 ${labelFallback}`;
   updateMapPin(lat, lon);
   fetchWeatherOnly(lat, lon);
   fetchPlaceOnly(lat, lon);
@@ -1628,40 +862,25 @@ function runForCoords(lat, lon, labelFallback) {
 function initLocationAndWeather() {
   const cached = loadCache();
   if (cached && cached.lat && cached.lon) {
-    if (cached.place) {
-      document.getElementById('locationText').textContent = `📍 ${cached.place}`;
-    }
+    if (cached.place) document.getElementById('locationText').textContent = `📍 ${cached.place}`;
     updateMapPin(cached.lat, cached.lon);
     if (cached.weather) applyWeatherUI(cached.weather);
   } else {
     runForCoords(10.8231, 106.6297, "TP. Hồ Chí Minh");
   }
-
   if ("geolocation" in navigator) {
     navigator.geolocation.getCurrentPosition(
       pos => runForCoords(pos.coords.latitude, pos.coords.longitude),
-      () => {
-        if (!cached) runForCoords(10.8231, 106.6297, "TP. Hồ Chí Minh");
-      },
+      () => { if (!cached) runForCoords(10.8231, 106.6297, "TP. Hồ Chí Minh"); },
       { enableHighAccuracy: false, timeout: 6000, maximumAge: 300000 }
     );
   }
 }
 
-/* ================= 6. HIỆU ỨNG BẦU TRỜI NGÀY & ĐÊM ================= */
-const canvas = document.getElementById('weatherCanvas');
-const ctx = canvas.getContext('2d');
-let currentFx = 'sun';
-let particles = [];
-let shootingStar = null;
-let lightningAlpha = 0;
-let lightningTimer = 0;
-
-const ALL_THEMES = [
-  'wx-clear', 'wx-partly-cloudy', 'wx-cloudy',
-  'wx-clear-night', 'wx-cloudy-night',
-  'wx-fog', 'wx-drizzle', 'wx-rain', 'wx-thunder'
-];
+/* ================= 6. HIỆU ỨNG BẦU TRỜI ================= */
+const canvas = document.getElementById('weatherCanvas'), ctx = canvas.getContext('2d');
+let currentFx = 'sun', particles = [], shootingStar = null, lightningAlpha = 0, lightningTimer = 0;
+const ALL_THEMES = ['wx-clear', 'wx-partly-cloudy', 'wx-cloudy', 'wx-clear-night', 'wx-cloudy-night', 'wx-fog', 'wx-drizzle', 'wx-rain', 'wx-thunder'];
 
 function resizeCanvas() {
   const rect = canvas.parentElement.getBoundingClientRect();
@@ -1676,113 +895,45 @@ function setWeatherState(themeClass, fxType) {
   currentFx = fxType;
   document.body.classList.remove(...ALL_THEMES);
   document.body.classList.add(`wx-${themeClass}`);
+  const w = canvas.parentElement.clientWidth, h = canvas.parentElement.clientHeight;
+  particles = []; shootingStar = null; lightningAlpha = 0;
 
-  const w = canvas.parentElement.clientWidth;
-  const h = canvas.parentElement.clientHeight;
-  particles = [];
-  shootingStar = null;
-  lightningAlpha = 0;
-
-  if (fxType === 'rain' || fxType === 'drizzle' || fxType === 'rain-night' || fxType === 'thunder') {
-    const isDrizzle = fxType === 'drizzle';
-    const count = isDrizzle ? 55 : (fxType === 'thunder' ? 115 : 95);
-    for (let i = 0; i < count; i++) {
-      particles.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        len: isDrizzle ? (5 + Math.random() * 5) : (11 + Math.random() * 14),
-        speed: isDrizzle ? (3 + Math.random() * 2.5) : (6.5 + Math.random() * 6),
-        alpha: isDrizzle ? (0.18 + Math.random() * 0.28) : (0.25 + Math.random() * 0.45)
-      });
-    }
-  } else if (fxType === 'cloud' || fxType === 'partly-cloud' || fxType === 'night-cloud') {
+  if (['rain', 'drizzle', 'rain-night', 'thunder'].includes(fxType)) {
+    const isDrizzle = fxType === 'drizzle', count = isDrizzle ? 55 : (fxType === 'thunder' ? 115 : 95);
+    for (let i = 0; i < count; i++) particles.push({ x: Math.random() * w, y: Math.random() * h, len: isDrizzle ? (5 + Math.random() * 5) : (11 + Math.random() * 14), speed: isDrizzle ? (3 + Math.random() * 2.5) : (6.5 + Math.random() * 6), alpha: isDrizzle ? (0.18 + Math.random() * 0.28) : (0.25 + Math.random() * 0.45) });
+  } else if (['cloud', 'partly-cloud', 'night-cloud'].includes(fxType)) {
     const count = fxType === 'partly-cloud' ? 5 : 8;
-    for (let i = 0; i < count; i++) {
-      particles.push({
-        x: Math.random() * w,
-        y: 16 + Math.random() * (h * 0.68),
-        r: 44 + Math.random() * 58,
-        speed: 0.22 + Math.random() * 0.32
-      });
-    }
+    for (let i = 0; i < count; i++) particles.push({ x: Math.random() * w, y: 16 + Math.random() * (h * 0.68), r: 44 + Math.random() * 58, speed: 0.22 + Math.random() * 0.32 });
   } else if (fxType === 'fog') {
-    for (let i = 0; i < 6; i++) {
-      particles.push({
-        x: Math.random() * w,
-        y: 25 + i * (h / 6.5),
-        rw: 110 + Math.random() * 90,
-        rh: 26 + Math.random() * 22,
-        speed: 0.2 + Math.random() * 0.25,
-        alpha: 0.14 + Math.random() * 0.12
-      });
-    }
+    for (let i = 0; i < 6; i++) particles.push({ x: Math.random() * w, y: 25 + i * (h / 6.5), rw: 110 + Math.random() * 90, rh: 26 + Math.random() * 22, speed: 0.2 + Math.random() * 0.25, alpha: 0.14 + Math.random() * 0.12 });
   } else if (fxType === 'moon-stars') {
-    for (let i = 0; i < 42; i++) {
-      particles.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: 0.8 + Math.random() * 1.8,
-        phase: Math.random() * Math.PI * 2
-      });
-    }
+    for (let i = 0; i < 42; i++) particles.push({ x: Math.random() * w, y: Math.random() * h, r: 0.8 + Math.random() * 1.8, phase: Math.random() * Math.PI * 2 });
   } else if (fxType === 'sun') {
-    for (let i = 0; i < 20; i++) {
-      particles.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: 1.2 + Math.random() * 2.2,
-        vy: -0.18 - Math.random() * 0.28,
-        phase: Math.random() * Math.PI * 2
-      });
-    }
+    for (let i = 0; i < 20; i++) particles.push({ x: Math.random() * w, y: Math.random() * h, r: 1.2 + Math.random() * 2.2, vy: -0.18 - Math.random() * 0.28, phase: Math.random() * Math.PI * 2 });
   }
 }
 
 function drawSunGlow(w, h) {
-  const sunX = w * 0.84;
-  const sunY = 36;
+  const sunX = w * 0.84, sunY = 36;
   const glow = ctx.createRadialGradient(sunX, sunY, 6, sunX, sunY, w * 0.9);
-  glow.addColorStop(0, 'rgba(254, 249, 195, 0.65)');
-  glow.addColorStop(0.16, 'rgba(253, 224, 71, 0.34)');
-  glow.addColorStop(0.45, 'rgba(125, 211, 252, 0.12)');
-  glow.addColorStop(1, 'rgba(125, 211, 252, 0)');
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, w, h);
-
-  ctx.fillStyle = 'rgba(254, 240, 138, 0.88)';
-  ctx.beginPath();
-  ctx.arc(sunX, sunY, 16, 0, Math.PI * 2);
-  ctx.fill();
+  glow.addColorStop(0, 'rgba(254, 249, 195, 0.65)'); glow.addColorStop(0.16, 'rgba(253, 224, 71, 0.34)'); glow.addColorStop(0.45, 'rgba(125, 211, 252, 0.12)'); glow.addColorStop(1, 'rgba(125, 211, 252, 0)');
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = 'rgba(254, 240, 138, 0.88)'; ctx.beginPath(); ctx.arc(sunX, sunY, 16, 0, Math.PI * 2); ctx.fill();
 }
 
 function drawMoonGlow(w, h) {
-  const moonX = w * 0.84;
-  const moonY = 36;
+  const moonX = w * 0.84, moonY = 36;
   const glow = ctx.createRadialGradient(moonX, moonY, 4, moonX, moonY, w * 0.65);
-  glow.addColorStop(0, 'rgba(224, 231, 255, 0.36)');
-  glow.addColorStop(0.25, 'rgba(129, 140, 248, 0.14)');
-  glow.addColorStop(1, 'rgba(15, 23, 42, 0)');
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, w, h);
-
-  ctx.fillStyle = 'rgba(248, 250, 252, 0.82)';
-  ctx.beginPath();
-  ctx.arc(moonX, moonY, 12.5, 0, Math.PI * 2);
-  ctx.fill();
+  glow.addColorStop(0, 'rgba(224, 231, 255, 0.36)'); glow.addColorStop(0.25, 'rgba(129, 140, 248, 0.14)'); glow.addColorStop(1, 'rgba(15, 23, 42, 0)');
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = 'rgba(248, 250, 252, 0.82)'; ctx.beginPath(); ctx.arc(moonX, moonY, 12.5, 0, Math.PI * 2); ctx.fill();
 }
 
 function drawRain(w, h, colorRgb) {
-  ctx.lineWidth = 1.25;
-  ctx.lineCap = 'round';
+  ctx.lineWidth = 1.25; ctx.lineCap = 'round';
   for (const p of particles) {
-    ctx.strokeStyle = `rgba(${colorRgb}, ${p.alpha})`;
-    ctx.beginPath();
-    ctx.moveTo(p.x, p.y);
-    ctx.lineTo(p.x - 2.2, p.y + p.len);
-    ctx.stroke();
-
-    p.x -= 1.1;
-    p.y += p.speed;
+    ctx.strokeStyle = `rgba(${colorRgb}, ${p.alpha})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - 2.2, p.y + p.len); ctx.stroke();
+    p.x -= 1.1; p.y += p.speed;
     if (p.y > h) { p.y = -p.len; p.x = Math.random() * (w + 30); }
   }
 }
@@ -1790,100 +941,36 @@ function drawRain(w, h, colorRgb) {
 function drawClouds(w, rgbaCenter = 'rgba(241, 245, 249, 0.25)') {
   for (const c of particles) {
     const grad = ctx.createRadialGradient(c.x, c.y, 4, c.x, c.y, c.r);
-    grad.addColorStop(0, rgbaCenter);
-    grad.addColorStop(1, 'rgba(15, 23, 42, 0)');
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-    ctx.fill();
-
-    c.x += c.speed;
-    if (c.x - c.r > w) c.x = -c.r;
+    grad.addColorStop(0, rgbaCenter); grad.addColorStop(1, 'rgba(15, 23, 42, 0)');
+    ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.fill();
+    c.x += c.speed; if (c.x - c.r > w) c.x = -c.r;
   }
 }
 
 function animateWeather() {
-  const w = canvas.parentElement.clientWidth;
-  const h = canvas.parentElement.clientHeight;
+  const w = canvas.parentElement.clientWidth, h = canvas.parentElement.clientHeight;
   ctx.clearRect(0, 0, w, h);
-
   if (currentFx === 'sun') {
     drawSunGlow(w, h);
-    for (const d of particles) {
-      d.phase += 0.03;
-      d.y += d.vy;
-      if (d.y < 0) d.y = h;
-      const a = 0.25 + 0.35 * Math.sin(d.phase);
-      ctx.fillStyle = `rgba(255, 255, 255, ${a})`;
-      ctx.beginPath();
-      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  } else if (currentFx === 'partly-cloud') {
-    drawSunGlow(w, h);
-    drawClouds(w, 'rgba(241, 245, 249, 0.24)');
-  } else if (currentFx === 'cloud') {
-    drawClouds(w, 'rgba(241, 245, 249, 0.24)');
-  } else if (currentFx === 'moon-stars') {
+    for (const d of particles) { d.phase += 0.03; d.y += d.vy; if (d.y < 0) d.y = h; ctx.fillStyle = `rgba(255, 255, 255, ${0.25 + 0.35 * Math.sin(d.phase)})`; ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill(); }
+  } else if (currentFx === 'partly-cloud') { drawSunGlow(w, h); drawClouds(w, 'rgba(241, 245, 249, 0.24)'); }
+  else if (currentFx === 'cloud') { drawClouds(w, 'rgba(241, 245, 249, 0.24)'); }
+  else if (currentFx === 'moon-stars') {
     drawMoonGlow(w, h);
-    for (const s of particles) {
-      s.phase += 0.035;
-      const a = 0.25 + 0.7 * Math.abs(Math.sin(s.phase));
-      ctx.fillStyle = `rgba(224, 231, 255, ${a})`;
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    if (!shootingStar && Math.random() < 0.004) {
-      shootingStar = { x: Math.random() * (w * 0.7), y: 12 + Math.random() * 50, vx: 4.5, vy: 2.2, life: 22 };
-    }
-    if (shootingStar) {
-      ctx.strokeStyle = `rgba(224, 231, 255, ${shootingStar.life / 22})`;
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(shootingStar.x, shootingStar.y);
-      ctx.lineTo(shootingStar.x - shootingStar.vx * 4, shootingStar.y - shootingStar.vy * 4);
-      ctx.stroke();
-      shootingStar.x += shootingStar.vx;
-      shootingStar.y += shootingStar.vy;
-      shootingStar.life--;
-      if (shootingStar.life <= 0) shootingStar = null;
-    }
-  } else if (currentFx === 'night-cloud') {
-    drawClouds(w, 'rgba(51, 65, 85, 0.36)');
-  } else if (currentFx === 'fog') {
-    for (const f of particles) {
-      const grad = ctx.createRadialGradient(f.x, f.y, 10, f.x, f.y, f.rw * 0.55);
-      grad.addColorStop(0, `rgba(241, 245, 249, ${f.alpha})`);
-      grad.addColorStop(1, 'rgba(241, 245, 249, 0)');
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.ellipse(f.x, f.y, f.rw * 0.55, f.rh * 0.5, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      f.x += f.speed;
-      if (f.x - f.rw * 0.55 > w) f.x = -f.rw * 0.55;
-    }
-  } else if (currentFx === 'drizzle') {
-    drawRain(w, h, '224, 242, 254');
-  } else if (currentFx === 'rain') {
-    drawRain(w, h, '186, 230, 253');
-  } else if (currentFx === 'rain-night') {
-    drawRain(w, h, '148, 163, 184');
-  } else if (currentFx === 'thunder') {
-    drawRain(w, h, '196, 181, 253');
-    lightningTimer++;
-    if (lightningTimer > 210 && Math.random() < 0.025) {
-      lightningAlpha = 0.45;
-      lightningTimer = 0;
-    }
-    if (lightningAlpha > 0) {
-      ctx.fillStyle = `rgba(254, 240, 138, ${lightningAlpha})`;
-      ctx.fillRect(0, 0, w, h);
-      lightningAlpha *= 0.82;
-    }
+    for (const s of particles) { s.phase += 0.035; ctx.fillStyle = `rgba(224, 231, 255, ${0.25 + 0.7 * Math.abs(Math.sin(s.phase))})`; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill(); }
+    if (!shootingStar && Math.random() < 0.004) shootingStar = { x: Math.random() * (w * 0.7), y: 12 + Math.random() * 50, vx: 4.5, vy: 2.2, life: 22 };
+    if (shootingStar) { ctx.strokeStyle = `rgba(224, 231, 255, ${shootingStar.life / 22})`; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(shootingStar.x, shootingStar.y); ctx.lineTo(shootingStar.x - shootingStar.vx * 4, shootingStar.y - shootingStar.vy * 4); ctx.stroke(); shootingStar.x += shootingStar.vx; shootingStar.y += shootingStar.vy; shootingStar.life--; if (shootingStar.life <= 0) shootingStar = null; }
+  } else if (currentFx === 'night-cloud') { drawClouds(w, 'rgba(51, 65, 85, 0.36)'); }
+  else if (currentFx === 'fog') {
+    for (const f of particles) { const grad = ctx.createRadialGradient(f.x, f.y, 10, f.x, f.y, f.rw * 0.55); grad.addColorStop(0, `rgba(241, 245, 249, ${f.alpha})`); grad.addColorStop(1, 'rgba(241, 245, 249, 0)'); ctx.fillStyle = grad; ctx.beginPath(); ctx.ellipse(f.x, f.y, f.rw * 0.55, f.rh * 0.5, 0, 0, Math.PI * 2); ctx.fill(); f.x += f.speed; if (f.x - f.rw * 0.55 > w) f.x = -f.rw * 0.55; }
+  } else if (currentFx === 'drizzle') drawRain(w, h, '224, 242, 254');
+  else if (currentFx === 'rain') drawRain(w, h, '186, 230, 253');
+  else if (currentFx === 'rain-night') drawRain(w, h, '148, 163, 184');
+  else if (currentFx === 'thunder') {
+    drawRain(w, h, '196, 181, 253'); lightningTimer++;
+    if (lightningTimer > 210 && Math.random() < 0.025) { lightningAlpha = 0.45; lightningTimer = 0; }
+    if (lightningAlpha > 0) { ctx.fillStyle = `rgba(254, 240, 138, ${lightningAlpha})`; ctx.fillRect(0, 0, w, h); lightningAlpha *= 0.82; }
   }
-
   requestAnimationFrame(animateWeather);
 }
 
