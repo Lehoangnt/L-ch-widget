@@ -15,6 +15,8 @@
     --text-sub: rgba(240, 249, 255, 0.86);
     --accent: #fbbf24;
     --accent-soft: rgba(251, 191, 36, 0.24);
+    --holiday-color: #fda4af;
+    --holiday-soft: rgba(251, 113, 133, 0.22);
     --page-bg: radial-gradient(circle at 78% 14%, #7dd3fc 0%, #0284c7 42%, #082f49 100%);
   }
 
@@ -114,9 +116,11 @@
   .day-meta .weekday { font-size: 13.5px; font-weight: 700; color: #fef08a; }
   .day-meta .month-year { font-size: 11.5px; color: var(--text-sub); margin-top: 2px; }
   .day-meta .lunar-badge { display: inline-block; margin-top: 5px; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 8px; background: var(--accent-soft); color: #fef9c3; }
+  .holiday-pill { display: inline-block; margin-top: 5px; font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 8px; background: var(--holiday-soft); color: var(--holiday-color); border: 1px solid rgba(251, 113, 133, 0.35); }
 
   .lunar-details { font-size: 11.5px; line-height: 1.5; color: var(--text-sub); border-top: 1px dashed rgba(255, 255, 255, 0.22); padding-top: 8px; }
   .lunar-details strong { color: #ffffff; font-weight: 600; }
+  .holiday-line { color: var(--holiday-color) !important; font-weight: 700 !important; }
 
   .map-panel { display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
 
@@ -151,18 +155,21 @@
   .cal-wd { font-size: 10.5px; font-weight: 700; color: rgba(203, 213, 225, 0.65); padding-bottom: 7px; }
   .cal-wd.sun { color: #f87171; }
 
-  .cal-cell { padding: 6px 1px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: background 0.15s ease; }
+  .cal-cell { position: relative; padding: 6px 1px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: background 0.15s ease; }
   .cal-cell:hover { background: rgba(255, 255, 255, 0.08); }
   .cal-cell.muted { opacity: 0.34; }
   .cal-cell.selected:not(.today) { background: rgba(255, 255, 255, 0.1); outline: 1px solid rgba(255, 255, 255, 0.18); }
   .cal-cell.today { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; box-shadow: 0 4px 12px rgba(234, 88, 12, 0.42); }
+  .cal-cell.holiday:not(.today) { background: rgba(251, 113, 133, 0.14); outline: 1px solid rgba(251, 113, 133, 0.35); }
   .cal-cell .s-num { font-size: 14.5px; font-weight: 700; line-height: 1.15; color: #f8fafc; }
+  .cal-cell.holiday:not(.today) .s-num { color: #fda4af; }
   .cal-cell .l-num { font-size: 9.5px; font-weight: 500; color: rgba(203, 213, 225, 0.72); margin-top: 2px; line-height: 1.1; }
   .cal-cell.today .l-num { color: rgba(255, 255, 255, 0.92); }
   .cal-cell .shift-tag { font-size: 9.5px; font-weight: 600; margin-top: 2.5px; line-height: 1.15; }
   .cal-cell .shift-tag.st-day, .cal-cell .shift-tag.st-night { color: #38bdf8; font-weight: 700; }
   .cal-cell .shift-tag.st-off { color: rgba(148, 163, 184, 0.78); font-weight: 500; }
   .cal-cell .shift-tag.st-off-strong { color: #cbd5e1; font-weight: 700; }
+  .cal-cell .shift-tag.st-holiday { color: #fda4af; font-weight: 700; }
   .cal-cell.today .shift-tag { color: #fef08a; }
 
   .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
@@ -181,7 +188,6 @@
   .temp-now { font-size: 28px; font-weight: 800; line-height: 1; flex-shrink: 0; }
   .weather-desc { font-size: 11px; color: var(--text-sub); line-height: 1.35; min-width: 0; }
   .weather-desc strong { display: block; color: #fff; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
 
   .hidden { display: none !important; }
 </style>
@@ -223,11 +229,13 @@
             <div class="weekday" id="weekdayText">---</div>
             <div class="month-year" id="monthYearText">Tháng -- / ----</div>
             <div class="lunar-badge" id="lunarShortText">ÂL: --/--</div>
+            <div class="holiday-pill hidden" id="holidayPillText"></div>
           </div>
         </div>
         <div class="lunar-details">
           <div>Âm lịch: <strong id="lunarFullText">--</strong></div>
           <div>Can Chi: <strong id="canChiText">--</strong></div>
+          <div id="holidayDetailRow" class="hidden">Ngày lễ: <strong id="holidayDetailText" class="holiday-line">--</strong></div>
           <div>Ca trực: <strong id="workNoteText">--</strong></div>
         </div>
       </div>
@@ -336,6 +344,42 @@ const FIXED_USER_DAYS = {
   "2027-01-07": { status: "OFF", label: "NGHỈ" },
   "2027-01-08": { status: "OFF", label: "NGHỈ" },
   "2027-01-09": { status: "OFF", label: "NGHỈ" }
+};
+
+const SOLAR_HOLIDAYS = {
+  "01-01": "Tết Dương lịch",
+  "02-03": "Ngày thành lập Đảng CSVN",
+  "02-27": "Ngày Thầy thuốc Việt Nam",
+  "03-08": "Ngày Quốc tế Phụ nữ",
+  "03-26": "Ngày thành lập Đoàn TNCS HCM",
+  "04-30": "Ngày Giải phóng miền Nam, thống nhất đất nước",
+  "05-01": "Ngày Quốc tế Lao động",
+  "05-07": "Chiến thắng Điện Biên Phủ",
+  "05-19": "Ngày sinh Chủ tịch Hồ Chí Minh",
+  "06-01": "Ngày Quốc tế Thiếu nhi",
+  "06-28": "Ngày Gia đình Việt Nam",
+  "07-27": "Ngày Thương binh - Liệt sĩ",
+  "08-19": "Cách mạng Tháng Tám",
+  "09-02": "Ngày Quốc khánh",
+  "10-10": "Ngày Giải phóng Thủ đô",
+  "10-20": "Ngày Phụ nữ Việt Nam",
+  "11-20": "Ngày Nhà giáo Việt Nam",
+  "11-24": "Ngày Văn hóa Việt Nam",
+  "12-22": "Ngày thành lập Quân đội Nhân dân Việt Nam"
+};
+
+const LUNAR_HOLIDAYS = {
+  "01-01": "Mùng 1 Tết Nguyên Đán",
+  "01-02": "Mùng 2 Tết Nguyên Đán",
+  "01-03": "Mùng 3 Tết Nguyên Đán",
+  "01-15": "Rằm tháng Giêng (Tết Nguyên Tiêu)",
+  "03-03": "Tết Hàn Thực",
+  "03-10": "Giỗ Tổ Hùng Vương",
+  "04-15": "Lễ Phật Đản",
+  "05-05": "Tết Đoan Ngọ",
+  "07-15": "Lễ Vu Lan / Rằm tháng Bảy",
+  "08-15": "Tết Trung Thu",
+  "12-23": "Ông Công Ông Táo"
 };
 
 const MONTHS_DB = {
@@ -454,127 +498,6 @@ function toDateKey(d) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-function getShiftPref() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(SHIFT_PREF_KEY) || "{}");
-    return { mode: raw.mode || "MY_A1", notes: raw.notes || {} };
-  } catch (e) {
-    return { mode: "MY_A1", notes: {} };
-  }
-}
-
-function saveShiftPref(next) {
-  try { localStorage.setItem(SHIFT_PREF_KEY, JSON.stringify(next)); } catch (e) {}
-}
-
-function matchesSubteam(codeStr, target) {
-  if (!codeStr) return false;
-  if (codeStr === target) return true;
-  if (target === "AC4" && ["AC4", "A1", "A2", "A3"].includes(codeStr)) return true;
-  if (target === "BD4" && ["BD4", "B1", "B2", "B3"].includes(codeStr)) return true;
-  return false;
-}
-
-function getDayShiftInfo(dateObj, pref) {
-  const key = toDateKey(dateObj);
-  const note = (pref.notes && pref.notes[key]) || "";
-  const fixedOff = FIXED_USER_DAYS[key];
-  const ym = `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}`;
-  const db = MONTHS_DB[ym];
-  const idx = dateObj.getDate() - 1;
-
-  if (!db || idx < 0 || idx >= db.dates.length) {
-    return { badge: "NGHỈ", badgeTone: "", title: `Chưa có dữ liệu tháng ${ym}`, cellLabel: "Nghỉ", cellStyle: "st-off", note };
-  }
-
-  const dC = db.dayC[idx] || "", dHT = db.dayHT[idx] || "", nC = db.nightC[idx] || "", nHT = db.nightHT[idx] || "";
-  const mode = pref.mode;
-
-  if (mode === "MY_A1") {
-    if (fixedOff) return { badge: "NGHỈ", badgeTone: "", title: "Nghỉ ca (A1 / A123)", cellLabel: fixedOff.label || "NGHỈ", cellStyle: "st-off-strong", note };
-    const hasDay = (dC === "A123") || matchesSubteam(dHT, "A1");
-    const hasNight = (nC === "A123") || matchesSubteam(nHT, "A1");
-    if (hasDay && hasNight) return { badge: "N+Đ", badgeTone: "is-day", title: "Ca Ngày & Đêm (A1 / A123)", cellLabel: "Ngày+Đêm", cellStyle: "st-day", note };
-    if (hasDay) return { badge: "NGÀY", badgeTone: "is-day", title: `Ca Ngày (${dC} • ${dHT})`, cellLabel: "Ngày", cellStyle: "st-day", note };
-    if (hasNight) return { badge: "ĐÊM", badgeTone: "is-night", title: `Ca Đêm (${nC} • ${nHT})`, cellLabel: "Đêm", cellStyle: "st-night", note };
-    return { badge: "NGHỈ", badgeTone: "", title: "Nghỉ ca (A1 / A123)", cellLabel: "Nghỉ", cellStyle: "st-off", note };
-  }
-
-  if (mode === "ALL_SHIFTS") {
-    const h = new Date().getHours();
-    const isNowDay = h >= 6 && h < 18;
-    return { badge: isNowDay ? `${dC}•${dHT}` : `${nC}•${nHT}`, badgeTone: isNowDay ? "is-day" : "is-night", title: `Ngày: ${dC}/${dHT} • Đêm: ${nC}/${nHT}`, cellLabel: `${dHT}/${nHT}`, cellStyle: "st-day", note };
-  }
-
-  if (["A123", "B123", "C123", "D123"].includes(mode)) {
-    const isD = dC === mode, isN = nC === mode;
-    if (isD && isN) return { badge: mode, badgeTone: "is-day", title: `${mode} • Ngày + Đêm`, cellLabel: "N+Đ", cellStyle: "st-day", note };
-    if (isD) return { badge: `${mode} N`, badgeTone: "is-day", title: `${mode} • Ca Ngày (${dHT})`, cellLabel: "Ngày", cellStyle: "st-day", note };
-    if (isN) return { badge: `${mode} Đ`, badgeTone: "is-night", title: `${mode} • Ca Đêm (${nHT})`, cellLabel: "Đêm", cellStyle: "st-night", note };
-    return { badge: "NGHỈ", badgeTone: "", title: `Nghỉ (${mode}) • Trực: N ${dC} / Đ ${nC}`, cellLabel: "Nghỉ", cellStyle: "st-off", note };
-  }
-
-  const isD = matchesSubteam(dHT, mode), isN = matchesSubteam(nHT, mode);
-  if (isD && isN) return { badge: mode, badgeTone: "is-day", title: `${mode} • Ngày + Đêm`, cellLabel: "N+Đ", cellStyle: "st-day", note };
-  if (isD) return { badge: `${mode} N`, badgeTone: "is-day", title: `${mode} • Ca Ngày (${dC})`, cellLabel: "Ngày", cellStyle: "st-day", note };
-  if (isN) return { badge: `${mode} Đ`, badgeTone: "is-night", title: `${mode} • Ca Đêm (${nC})`, cellLabel: "Đêm", cellStyle: "st-night", note };
-  return { badge: "NGHỈ", badgeTone: "", title: `Nghỉ (${mode}) • Trực: N ${dHT} / Đ ${nHT}`, cellLabel: "Nghỉ", cellStyle: "st-off", note };
-}
-
-function renderShiftForDate(dateObj) {
-  const info = getDayShiftInfo(dateObj, getShiftPref());
-  const badgeEl = document.getElementById('shiftCodeBadge');
-  badgeEl.textContent = info.badge;
-  badgeEl.className = `shift-badge${info.badgeTone ? ' ' + info.badgeTone : ''}`;
-  document.getElementById('shiftDescText').textContent = info.note ? `${info.title} • ${info.note}` : info.title;
-  document.getElementById('workNoteText').textContent = info.note ? `${info.title} (${info.note})` : info.title;
-}
-
-function openShiftModal() {
-  const pref = getShiftPref();
-  document.getElementById('shiftModeSelect').value = pref.mode;
-  document.getElementById('dayCustomNoteInput').value = (pref.notes && pref.notes[toDateKey(selectedDate)]) || "";
-  document.getElementById('shiftModal').classList.remove('hidden');
-}
-
-function closeShiftModal() { document.getElementById('shiftModal').classList.add('hidden'); }
-
-function saveShiftConfig() {
-  const pref = getShiftPref();
-  const mode = document.getElementById('shiftModeSelect').value;
-  const noteText = document.getElementById('dayCustomNoteInput').value.trim();
-  const notes = { ...(pref.notes || {}) };
-  const key = toDateKey(selectedDate);
-  if (noteText) notes[key] = noteText; else delete notes[key];
-  saveShiftPref({ mode, notes });
-  closeShiftModal();
-  renderShiftForDate(selectedDate);
-  if (!document.getElementById('monthViewWrap').classList.contains('hidden')) renderMonthCalendar();
-}
-
-function updateClock() {
-  const now = new Date();
-  document.getElementById('clockText').textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-  const h = now.getHours();
-  let greet = "Buổi tối an lành";
-  if (h >= 5 && h < 11) greet = "Buổi sáng năng lượng";
-  else if (h >= 11 && h < 14) greet = "Buổi trưa vui vẻ";
-  else if (h >= 14 && h < 18) greet = "Buổi chiều thuận lợi";
-  else if (h >= 22 || h < 5) greet = "Khuya rồi, nghỉ ngơi nhé";
-  document.getElementById('greetingText').textContent = greet;
-}
-setInterval(updateClock, 1000);
-updateClock();
-
-function setMode(mode) {
-  const isDay = mode === 'day';
-  document.getElementById('btnDayMode').classList.toggle('active', isDay);
-  document.getElementById('btnMonthMode').classList.toggle('active', !isDay);
-  document.getElementById('dayViewWrap').classList.toggle('hidden', !isDay);
-  document.getElementById('monthViewWrap').classList.toggle('hidden', isDay);
-  if (!isDay) renderMonthCalendar();
-}
-
 function jdFromDate(dd, mm, yy) {
   const a = Math.floor((14 - mm) / 12), y = yy + 4800 - a, m = mm + 12 * a - 3;
   let jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
@@ -637,6 +560,155 @@ function convertSolar2Lunar(dd, mm, yy, timeZone = 7) {
   return { day: lunarDay, month: lunarMonth, year: lunarYear, leap: lunarLeap, jd: dayNumber };
 }
 
+function getVietnamHolidays(dateObj, lunar) {
+  const names = [];
+  const mmddSolar = `${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
+  if (SOLAR_HOLIDAYS[mmddSolar]) names.push(SOLAR_HOLIDAYS[mmddSolar]);
+
+  if (lunar && !lunar.leap) {
+    const mmddLunar = `${String(lunar.month).padStart(2, '0')}-${String(lunar.day).padStart(2, '0')}`;
+    if (LUNAR_HOLIDAYS[mmddLunar]) names.push(LUNAR_HOLIDAYS[mmddLunar]);
+
+    // Giao thừa / Tất niên cuối năm Chạp (29 hoặc 30 tháng 12 ÂL)
+    if (lunar.month === 12 && (lunar.day === 29 || lunar.day === 30)) {
+      const nextDay = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate() + 1);
+      const nextLunar = convertSolar2Lunar(nextDay.getDate(), nextDay.getMonth() + 1, nextDay.getFullYear());
+      if (nextLunar.month === 1 && nextLunar.day === 1) {
+        names.push("Giao thừa / Tất niên Tết Nguyên Đán");
+      }
+    }
+  }
+  return names;
+}
+
+function getShiftPref() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SHIFT_PREF_KEY) || "{}");
+    return { mode: raw.mode || "MY_A1", notes: raw.notes || {} };
+  } catch (e) {
+    return { mode: "MY_A1", notes: {} };
+  }
+}
+
+function saveShiftPref(next) {
+  try { localStorage.setItem(SHIFT_PREF_KEY, JSON.stringify(next)); } catch (e) {}
+}
+
+function matchesSubteam(codeStr, target) {
+  if (!codeStr) return false;
+  if (codeStr === target) return true;
+  if (target === "AC4" && ["AC4", "A1", "A2", "A3"].includes(codeStr)) return true;
+  if (target === "BD4" && ["BD4", "B1", "B2", "B3"].includes(codeStr)) return true;
+  return false;
+}
+
+function getDayShiftInfo(dateObj, pref) {
+  const key = toDateKey(dateObj);
+  const note = (pref.notes && pref.notes[key]) || "";
+  const fixedOff = FIXED_USER_DAYS[key];
+  const ym = `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}`;
+  const db = MONTHS_DB[ym];
+  const idx = dateObj.getDate() - 1;
+  const lunar = convertSolar2Lunar(dateObj.getDate(), dateObj.getMonth() + 1, dateObj.getFullYear());
+  const holidays = getVietnamHolidays(dateObj, lunar);
+
+  if (!db || idx < 0 || idx >= db.dates.length) {
+    return { badge: "NGHỈ", badgeTone: "", title: `Chưa có dữ liệu tháng ${ym}`, cellLabel: "Nghỉ", cellStyle: "st-off", note, holidays };
+  }
+
+  const dC = db.dayC[idx] || "", dHT = db.dayHT[idx] || "", nC = db.nightC[idx] || "", nHT = db.nightHT[idx] || "";
+  const mode = pref.mode;
+
+  if (mode === "MY_A1") {
+    if (fixedOff) return { badge: "NGHỈ", badgeTone: "", title: "Nghỉ ca (A1 / A123)", cellLabel: fixedOff.label || "NGHỈ", cellStyle: "st-off-strong", note, holidays };
+    const hasDay = (dC === "A123") || matchesSubteam(dHT, "A1");
+    const hasNight = (nC === "A123") || matchesSubteam(nHT, "A1");
+    if (hasDay && hasNight) return { badge: "N+Đ", badgeTone: "is-day", title: "Ca Ngày & Đêm (A1 / A123)", cellLabel: "Ngày+Đêm", cellStyle: "st-day", note, holidays };
+    if (hasDay) return { badge: "NGÀY", badgeTone: "is-day", title: `Ca Ngày (${dC} • ${dHT})`, cellLabel: "Ngày", cellStyle: "st-day", note, holidays };
+    if (hasNight) return { badge: "ĐÊM", badgeTone: "is-night", title: `Ca Đêm (${nC} • ${nHT})`, cellLabel: "Đêm", cellStyle: "st-night", note, holidays };
+    return { badge: "NGHỈ", badgeTone: "", title: "Nghỉ ca (A1 / A123)", cellLabel: "Nghỉ", cellStyle: "st-off", note, holidays };
+  }
+
+  if (mode === "ALL_SHIFTS") {
+    const h = new Date().getHours();
+    const isNowDay = h >= 6 && h < 18;
+    return { badge: isNowDay ? `${dC}•${dHT}` : `${nC}•${nHT}`, badgeTone: isNowDay ? "is-day" : "is-night", title: `Ngày: ${dC}/${dHT} • Đêm: ${nC}/${nHT}`, cellLabel: `${dHT}/${nHT}`, cellStyle: "st-day", note, holidays };
+  }
+
+  if (["A123", "B123", "C123", "D123"].includes(mode)) {
+    const isD = dC === mode, isN = nC === mode;
+    if (isD && isN) return { badge: mode, badgeTone: "is-day", title: `${mode} • Ngày + Đêm`, cellLabel: "N+Đ", cellStyle: "st-day", note, holidays };
+    if (isD) return { badge: `${mode} N`, badgeTone: "is-day", title: `${mode} • Ca Ngày (${dHT})`, cellLabel: "Ngày", cellStyle: "st-day", note, holidays };
+    if (isN) return { badge: `${mode} Đ`, badgeTone: "is-night", title: `${mode} • Ca Đêm (${nHT})`, cellLabel: "Đêm", cellStyle: "st-night", note, holidays };
+    return { badge: "NGHỈ", badgeTone: "", title: `Nghỉ (${mode}) • Trực: N ${dC} / Đ ${nC}`, cellLabel: "Nghỉ", cellStyle: "st-off", note, holidays };
+  }
+
+  const isD = matchesSubteam(dHT, mode), isN = matchesSubteam(nHT, mode);
+  if (isD && isN) return { badge: mode, badgeTone: "is-day", title: `${mode} • Ngày + Đêm`, cellLabel: "N+Đ", cellStyle: "st-day", note, holidays };
+  if (isD) return { badge: `${mode} N`, badgeTone: "is-day", title: `${mode} • Ca Ngày (${dC})`, cellLabel: "Ngày", cellStyle: "st-day", note, holidays };
+  if (isN) return { badge: `${mode} Đ`, badgeTone: "is-night", title: `${mode} • Ca Đêm (${nC})`, cellLabel: "Đêm", cellStyle: "st-night", note, holidays };
+  return { badge: "NGHỈ", badgeTone: "", title: `Nghỉ (${mode}) • Trực: N ${dHT} / Đ ${nHT}`, cellLabel: "Nghỉ", cellStyle: "st-off", note, holidays };
+}
+
+function renderShiftForDate(dateObj) {
+  const info = getDayShiftInfo(dateObj, getShiftPref());
+  const badgeEl = document.getElementById('shiftCodeBadge');
+  badgeEl.textContent = info.badge;
+  badgeEl.className = `shift-badge${info.badgeTone ? ' ' + info.badgeTone : ''}`;
+
+  const extras = [];
+  if (info.holidays && info.holidays.length) extras.push(info.holidays.join(" • "));
+  if (info.note) extras.push(info.note);
+
+  document.getElementById('shiftDescText').textContent = extras.length ? `${info.title} • ${extras.join(" • ")}` : info.title;
+  document.getElementById('workNoteText').textContent = info.note ? `${info.title} (${info.note})` : info.title;
+}
+
+function openShiftModal() {
+  const pref = getShiftPref();
+  document.getElementById('shiftModeSelect').value = pref.mode;
+  document.getElementById('dayCustomNoteInput').value = (pref.notes && pref.notes[toDateKey(selectedDate)]) || "";
+  document.getElementById('shiftModal').classList.remove('hidden');
+}
+
+function closeShiftModal() { document.getElementById('shiftModal').classList.add('hidden'); }
+
+function saveShiftConfig() {
+  const pref = getShiftPref();
+  const mode = document.getElementById('shiftModeSelect').value;
+  const noteText = document.getElementById('dayCustomNoteInput').value.trim();
+  const notes = { ...(pref.notes || {}) };
+  const key = toDateKey(selectedDate);
+  if (noteText) notes[key] = noteText; else delete notes[key];
+  saveShiftPref({ mode, notes });
+  closeShiftModal();
+  renderShiftForDate(selectedDate);
+  if (!document.getElementById('monthViewWrap').classList.contains('hidden')) renderMonthCalendar();
+}
+
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clockText').textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  const h = now.getHours();
+  let greet = "Buổi tối an lành";
+  if (h >= 5 && h < 11) greet = "Buổi sáng năng lượng";
+  else if (h >= 11 && h < 14) greet = "Buổi trưa vui vẻ";
+  else if (h >= 14 && h < 18) greet = "Buổi chiều thuận lợi";
+  else if (h >= 22 || h < 5) greet = "Khuya rồi, nghỉ ngơi nhé";
+  document.getElementById('greetingText').textContent = greet;
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+function setMode(mode) {
+  const isDay = mode === 'day';
+  document.getElementById('btnDayMode').classList.toggle('active', isDay);
+  document.getElementById('btnMonthMode').classList.toggle('active', !isDay);
+  document.getElementById('dayViewWrap').classList.toggle('hidden', !isDay);
+  document.getElementById('monthViewWrap').classList.toggle('hidden', isDay);
+  if (!isDay) renderMonthCalendar();
+}
+
 const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
 const CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
 const THU = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
@@ -644,6 +716,7 @@ const THU = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm",
 function renderDayCard(dateObj) {
   const d = dateObj.getDate(), m = dateObj.getMonth() + 1, y = dateObj.getFullYear();
   const lunar = convertSolar2Lunar(d, m, y);
+  const holidays = getVietnamHolidays(dateObj, lunar);
   const yearCC = `${CAN[(lunar.year + 6) % 10]} ${CHI[(lunar.year + 8) % 12]}`;
   const dayCC = `${CAN[(lunar.jd + 9) % 10]} ${CHI[(lunar.jd + 1) % 12]}`;
 
@@ -653,6 +726,21 @@ function renderDayCard(dateObj) {
   document.getElementById('lunarShortText').textContent = `ÂL: ${lunar.day}/${lunar.month}${lunar.leap ? ' nhuận' : ''}`;
   document.getElementById('lunarFullText').textContent = `Mùng ${lunar.day} tháng ${lunar.month}${lunar.leap ? ' (Nhuận)' : ''}`;
   document.getElementById('canChiText').textContent = `Ngày ${dayCC} • Năm ${yearCC}`;
+
+  const pillEl = document.getElementById('holidayPillText');
+  const detailRowEl = document.getElementById('holidayDetailRow');
+  const detailTextEl = document.getElementById('holidayDetailText');
+
+  if (holidays.length > 0) {
+    pillEl.textContent = `🎉 ${holidays[0]}`;
+    pillEl.classList.remove('hidden');
+    detailTextEl.textContent = holidays.join(" • ");
+    detailRowEl.classList.remove('hidden');
+  } else {
+    pillEl.classList.add('hidden');
+    detailRowEl.classList.add('hidden');
+  }
+
   renderShiftForDate(dateObj);
 }
 
@@ -683,12 +771,15 @@ function renderMonthCalendar() {
     const isToday = cellDate.toDateString() === today.toDateString();
     const isSelected = cellDate.toDateString() === selectedDate.toDateString();
     const sInfo = getDayShiftInfo(cellDate, pref);
+    const hasHoliday = sInfo.holidays && sInfo.holidays.length > 0;
     const lunarLabel = lunar.day === 1 ? `1/${lunar.month}` : String(lunar.day);
-    const statusText = sInfo.note ? `${sInfo.cellLabel}*` : sInfo.cellLabel;
+    const statusText = hasHoliday ? "Lễ" : (sInfo.note ? `${sInfo.cellLabel}*` : sInfo.cellLabel);
+    const statusClass = hasHoliday ? "st-holiday" : sInfo.cellStyle;
 
     const cell = document.createElement('div');
-    cell.className = `cal-cell${isMuted ? ' muted' : ''}${isToday ? ' today' : ''}${isSelected ? ' selected' : ''}`;
-    cell.innerHTML = `<span class="s-num">${cellDate.getDate()}</span><span class="l-num">${lunarLabel}</span><span class="shift-tag ${sInfo.cellStyle}">${statusText}</span>`;
+    cell.className = `cal-cell${isMuted ? ' muted' : ''}${isToday ? ' today' : ''}${isSelected ? ' selected' : ''}${hasHoliday ? ' holiday' : ''}`;
+    if (hasHoliday) cell.title = sInfo.holidays.join(" • ");
+    cell.innerHTML = `<span class="s-num">${cellDate.getDate()}</span><span class="l-num">${lunarLabel}</span><span class="shift-tag ${statusClass}">${statusText}</span>`;
     cell.onclick = () => { selectedDate = cellDate; renderDayCard(selectedDate); renderMonthCalendar(); };
     grid.appendChild(cell);
   }
