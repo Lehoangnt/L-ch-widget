@@ -8,17 +8,98 @@
 <title>Lịch Việt & Ca Làm Việc</title>
 <style>
   :root {
-    --glass-bg: rgba(18, 22, 33, 0.62);
-    --glass-border: rgba(255, 255, 255, 0.16);
-    --card-inner: rgba(255, 255, 255, 0.06);
-    --text-main: #f8fafc;
-    --text-sub: rgba(226, 232, 240, 0.72);
-    --accent: #f59e0b;
-    --accent-soft: rgba(245, 158, 11, 0.2);
-    --shift-bg: rgba(56, 189, 248, 0.16);
-    --shift-border: rgba(56, 189, 248, 0.42);
-    --rest-bg: rgba(148, 163, 184, 0.14);
-    --rest-border: rgba(148, 163, 184, 0.35);
+    --sky-bg: linear-gradient(155deg, #38bdf8 0%, #0284c7 52%, #075985 100%);
+    --glass-bg: rgba(7, 47, 84, 0.36);
+    --glass-border: rgba(255, 255, 255, 0.34);
+    --card-inner: rgba(255, 255, 255, 0.14);
+    --text-main: #ffffff;
+    --text-sub: rgba(240, 249, 255, 0.86);
+    --accent: #fbbf24;
+    --accent-soft: rgba(251, 191, 36, 0.24);
+    --shift-bg: rgba(255, 255, 255, 0.16);
+    --shift-border: rgba(255, 255, 255, 0.32);
+    --page-bg: radial-gradient(circle at 78% 14%, #7dd3fc 0%, #0284c7 42%, #082f49 100%);
+  }
+
+  /* Ban ngày: Trời quang nắng đẹp */
+  body.wx-clear {
+    --page-bg: radial-gradient(circle at 78% 14%, #7dd3fc 0%, #0284c7 42%, #082f49 100%);
+    --sky-bg: linear-gradient(155deg, #38bdf8 0%, #0284c7 52%, #075985 100%);
+    --glass-bg: rgba(7, 47, 84, 0.34);
+    --glass-border: rgba(255, 255, 255, 0.35);
+    --card-inner: rgba(255, 255, 255, 0.14);
+  }
+
+  /* Ban ngày: Ít mây / có nắng xen mây */
+  body.wx-partly-cloudy {
+    --page-bg: radial-gradient(circle at 75% 15%, #93c5fd 0%, #0369a1 45%, #0f172a 100%);
+    --sky-bg: linear-gradient(155deg, #60a5fa 0%, #0284c7 54%, #1e3a8a 100%);
+    --glass-bg: rgba(12, 46, 82, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.28);
+    --card-inner: rgba(255, 255, 255, 0.12);
+  }
+
+  /* Ban ngày: Nhiều mây */
+  body.wx-cloudy {
+    --page-bg: radial-gradient(circle at 50% 10%, #94a3b8 0%, #334155 55%, #0f172a 100%);
+    --sky-bg: linear-gradient(160deg, #64748b 0%, #475569 52%, #1e293b 100%);
+    --glass-bg: rgba(15, 23, 42, 0.5);
+    --glass-border: rgba(255, 255, 255, 0.22);
+    --card-inner: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Ban đêm: Quang đãng có trăng & sao */
+  body.wx-clear-night {
+    --page-bg: radial-gradient(circle at 78% 14%, #3730a3 0%, #0f172a 55%, #020617 100%);
+    --sky-bg: linear-gradient(155deg, #1e1b4b 0%, #0f172a 55%, #020617 100%);
+    --glass-bg: rgba(11, 18, 36, 0.52);
+    --glass-border: rgba(165, 180, 252, 0.28);
+    --card-inner: rgba(255, 255, 255, 0.08);
+  }
+
+  /* Ban đêm: Ít mây / nhiều mây đêm */
+  body.wx-cloudy-night {
+    --page-bg: radial-gradient(circle at 60% 12%, #1e293b 0%, #0f172a 58%, #020617 100%);
+    --sky-bg: linear-gradient(160deg, #1e293b 0%, #0f172a 56%, #040814 100%);
+    --glass-bg: rgba(9, 14, 28, 0.58);
+    --glass-border: rgba(148, 163, 184, 0.22);
+    --card-inner: rgba(255, 255, 255, 0.07);
+  }
+
+  /* Sương mù */
+  body.wx-fog {
+    --page-bg: radial-gradient(circle at 50% 15%, #cbd5e1 0%, #475569 58%, #1e293b 100%);
+    --sky-bg: linear-gradient(160deg, #94a3b8 0%, #64748b 55%, #334155 100%);
+    --glass-bg: rgba(30, 41, 59, 0.52);
+    --glass-border: rgba(241, 245, 249, 0.28);
+    --card-inner: rgba(255, 255, 255, 0.11);
+  }
+
+  /* Mưa phùn */
+  body.wx-drizzle {
+    --page-bg: radial-gradient(circle at 60% 12%, #64748b 0%, #1e3a5f 55%, #090d16 100%);
+    --sky-bg: linear-gradient(160deg, #4b6584 0%, #2c4c6e 55%, #132238 100%);
+    --glass-bg: rgba(12, 25, 44, 0.55);
+    --glass-border: rgba(186, 230, 253, 0.25);
+    --card-inner: rgba(255, 255, 255, 0.09);
+  }
+
+  /* Mưa / Mưa rào */
+  body.wx-rain {
+    --page-bg: radial-gradient(circle at 60% 10%, #475569 0%, #1e293b 55%, #090d16 100%);
+    --sky-bg: linear-gradient(160deg, #334155 0%, #1e293b 55%, #0f172a 100%);
+    --glass-bg: rgba(10, 15, 28, 0.6);
+    --glass-border: rgba(186, 230, 253, 0.22);
+    --card-inner: rgba(255, 255, 255, 0.08);
+  }
+
+  /* Dông / Sấm sét */
+  body.wx-thunder {
+    --page-bg: radial-gradient(circle at 60% 10%, #312e81 0%, #1e1b4b 52%, #070912 100%);
+    --sky-bg: linear-gradient(160deg, #27274a 0%, #17172e 55%, #090b16 100%);
+    --glass-bg: rgba(9, 11, 24, 0.65);
+    --glass-border: rgba(253, 224, 71, 0.28);
+    --card-inner: rgba(255, 255, 255, 0.08);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -31,7 +112,8 @@
     padding: 16px;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
     color: var(--text-main);
-    background: radial-gradient(circle at 20% 20%, #1e293b 0%, #090d16 65%, #05070c 100%);
+    background: var(--page-bg);
+    transition: background 0.6s ease;
     overflow-x: hidden;
   }
 
@@ -40,13 +122,22 @@
     width: 100%;
     max-width: 420px;
     border-radius: 30px;
-    background: var(--glass-bg);
-    backdrop-filter: blur(26px) saturate(160%);
-    -webkit-backdrop-filter: blur(26px) saturate(160%);
+    background: var(--sky-bg);
     border: 1px solid var(--glass-border);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     overflow: hidden;
     padding: 18px;
+    transition: background 0.6s ease, border-color 0.6s ease;
+  }
+
+  .widget-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    z-index: 1;
+    transition: background 0.6s ease;
   }
 
   #weatherCanvas {
@@ -55,12 +146,12 @@
     width: 100%;
     height: 100%;
     pointer-events: none;
-    z-index: 1;
+    z-index: 2;
   }
 
   .widget-content {
     position: relative;
-    z-index: 2;
+    z-index: 3;
   }
 
   .top-bar {
@@ -75,6 +166,7 @@
     font-size: 15.5px;
     font-weight: 700;
     letter-spacing: -0.2px;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
   }
 
   .greeting-box p {
@@ -91,8 +183,8 @@
 
   .mode-switch {
     display: flex;
-    background: rgba(255, 255, 255, 0.09);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 999px;
     padding: 2px;
   }
@@ -111,7 +203,7 @@
 
   .mode-btn.active {
     background: var(--accent);
-    color: #111827;
+    color: #0f172a;
   }
 
   .live-clock {
@@ -119,6 +211,7 @@
     font-weight: 800;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.5px;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
   }
 
   .shift-strip {
@@ -133,11 +226,6 @@
     margin-bottom: 10px;
   }
 
-  .shift-strip.is-rest {
-    background: var(--rest-bg);
-    border-color: var(--rest-border);
-  }
-
   .shift-info {
     display: flex;
     align-items: center;
@@ -146,8 +234,8 @@
   }
 
   .shift-badge {
-    background: #38bdf8;
-    color: #082f49;
+    background: #fef08a;
+    color: #0c4a6e;
     font-size: 11px;
     font-weight: 800;
     padding: 3px 8px;
@@ -155,22 +243,18 @@
     white-space: nowrap;
   }
 
-  .shift-strip.is-rest .shift-badge {
-    background: #94a3b8;
-    color: #0f172a;
-  }
-
   .shift-text {
     font-size: 11.5px;
-    color: #f1f5f9;
+    font-weight: 600;
+    color: #ffffff;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   .shift-edit-btn {
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.14);
     color: #fff;
     font-size: 10.5px;
     font-weight: 600;
@@ -193,7 +277,7 @@
 
   .panel {
     background: var(--card-inner);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 20px;
     padding: 12px;
   }
@@ -210,13 +294,13 @@
     font-weight: 800;
     line-height: 1;
     color: #fff;
-    text-shadow: 0 4px 18px rgba(245, 158, 11, 0.35);
+    text-shadow: 0 3px 14px rgba(0, 0, 0, 0.25);
   }
 
   .day-meta .weekday {
     font-size: 13.5px;
     font-weight: 700;
-    color: #fbbf24;
+    color: #fef08a;
   }
 
   .day-meta .month-year {
@@ -233,19 +317,19 @@
     padding: 3px 8px;
     border-radius: 8px;
     background: var(--accent-soft);
-    color: #fde68a;
+    color: #fef9c3;
   }
 
   .lunar-details {
     font-size: 11.5px;
     line-height: 1.5;
     color: var(--text-sub);
-    border-top: 1px dashed rgba(255, 255, 255, 0.12);
+    border-top: 1px dashed rgba(255, 255, 255, 0.22);
     padding-top: 8px;
   }
 
   .lunar-details strong {
-    color: #f8fafc;
+    color: #ffffff;
     font-weight: 600;
   }
 
@@ -261,8 +345,8 @@
     width: 100%;
     height: 152px;
     border-radius: 14px;
-    background: radial-gradient(circle at 60% 45%, rgba(14, 165, 233, 0.14), rgba(9, 13, 22, 0.55));
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(7, 47, 84, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     overflow: hidden;
   }
 
@@ -273,9 +357,9 @@
   }
 
   .sea-label {
-    font-size: 5.8px;
+    font-size: 5.5px;
     font-weight: 600;
-    fill: rgba(254, 240, 138, 0.92);
+    fill: rgba(254, 249, 195, 0.96);
   }
 
   .gps-pin {
@@ -283,10 +367,10 @@
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: #38bdf8;
-    border: 2px solid #fff;
+    background: #fef08a;
+    border: 2px solid #0284c7;
     transform: translate(-50%, -50%);
-    box-shadow: 0 0 10px #38bdf8;
+    box-shadow: 0 0 12px #fef08a;
     transition: left 0.4s ease, top 0.4s ease;
   }
 
@@ -295,7 +379,7 @@
     position: absolute;
     inset: -5px;
     border-radius: 50%;
-    border: 1.5px solid rgba(56, 189, 248, 0.75);
+    border: 1.5px solid rgba(254, 240, 138, 0.85);
     animation: pulse 2s infinite;
   }
 
@@ -310,8 +394,8 @@
     gap: 4px;
     font-size: 11px;
     font-weight: 600;
-    color: #e2e8f0;
-    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.16);
     padding: 4px 8px;
     border-radius: 999px;
     max-width: 100%;
@@ -333,8 +417,8 @@
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.12);
     color: #fff;
     cursor: pointer;
     font-size: 13px;
@@ -359,7 +443,7 @@
     padding-bottom: 4px;
   }
 
-  .cal-wd.sun { color: #f87171; }
+  .cal-wd.sun { color: #fecaca; }
 
   .cal-cell {
     padding: 5px 2px;
@@ -372,8 +456,8 @@
     transition: 0.15s;
   }
 
-  .cal-cell:hover { background: rgba(255, 255, 255, 0.08); }
-  .cal-cell.muted { opacity: 0.3; }
+  .cal-cell:hover { background: rgba(255, 255, 255, 0.14); }
+  .cal-cell.muted { opacity: 0.35; }
   .cal-cell.today {
     background: linear-gradient(135deg, #f59e0b, #ea580c);
     color: #fff;
@@ -389,19 +473,15 @@
   .cal-cell .l-num {
     font-size: 8.5px;
     margin-top: 2px;
-    opacity: 0.85;
+    opacity: 0.88;
   }
 
   .cal-cell .shift-dot {
-    font-size: 8px;
+    font-size: 7.5px;
     font-weight: 700;
-    color: #7dd3fc;
+    color: #fef08a;
     margin-top: 1px;
     line-height: 1;
-  }
-
-  .cal-cell .shift-dot.rest {
-    color: #94a3b8;
   }
 
   .cal-cell.today .shift-dot {
@@ -423,8 +503,8 @@
   .modal-box {
     width: 100%;
     max-width: 375px;
-    background: #111827;
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 22px;
     padding: 16px;
     color: #f8fafc;
@@ -432,13 +512,13 @@
 
   .modal-box h3 { font-size: 15px; margin-bottom: 10px; }
   .field-row { margin-bottom: 9px; }
-  .field-row label { display: block; font-size: 11px; color: var(--text-sub); margin-bottom: 3px; }
+  .field-row label { display: block; font-size: 11px; color: #cbd5e1; margin-bottom: 3px; }
   .field-row input, .field-row select {
     width: 100%;
     padding: 7px 10px;
     border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.08);
     color: #fff;
     font-size: 12px;
   }
@@ -459,71 +539,44 @@
     cursor: pointer;
   }
 
-  .btn-sec { background: rgba(255, 255, 255, 0.1); color: #e2e8f0; }
-  .btn-pri { background: var(--accent); color: #111827; }
+  .btn-sec { background: rgba(255, 255, 255, 0.12); color: #e2e8f0; }
+  .btn-pri { background: var(--accent); color: #0f172a; }
 
   .weather-bar {
     margin-top: 10px;
     background: var(--card-inner);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 18px;
-    padding: 10px 12px;
+    padding: 10px 14px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .weather-main {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    gap: 12px;
   }
 
   .temp-now {
-    font-size: 26px;
+    font-size: 28px;
     font-weight: 800;
     line-height: 1;
   }
 
   .weather-desc {
-    font-size: 11px;
+    font-size: 11.5px;
     color: var(--text-sub);
     line-height: 1.35;
   }
 
   .weather-desc strong {
     color: #fff;
-    font-size: 12px;
-  }
-
-  .weather-demo-bar {
-    display: flex;
-    gap: 4px;
-  }
-
-  .fx-chip {
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--text-sub);
-    font-size: 10px;
-    padding: 4px 7px;
-    border-radius: 8px;
-    cursor: pointer;
-  }
-
-  .fx-chip.active {
-    background: rgba(56, 189, 248, 0.25);
-    border-color: #38bdf8;
-    color: #fff;
+    font-size: 12.5px;
   }
 
   .hidden { display: none !important; }
 </style>
 </head>
-<body>
+<body class="wx-clear">
 
 <div class="widget-shell">
+  <div class="widget-overlay"></div>
   <canvas id="weatherCanvas"></canvas>
 
   <div class="widget-content">
@@ -562,65 +615,61 @@
         <div class="lunar-details">
           <div>Âm lịch: <strong id="lunarFullText">--</strong></div>
           <div>Can Chi: <strong id="canChiText">--</strong></div>
-          <div>Ca làm việc: <strong id="workNoteText">--</strong></div>
+          <div>Ca trực: <strong id="workNoteText">--</strong></div>
         </div>
       </div>
 
       <div class="panel map-panel">
         <div class="vn-map-wrap" id="vnMapWrap">
-          <!-- Bản đồ Việt Nam chuẩn hơn (Bắc Bộ, eo miền Trung, Tây Nguyên, Nam Bộ, Phú Quốc, Hoàng Sa, Trường Sa) -->
-          <svg viewBox="0 0 180 250" fill="none">
+          <svg viewBox="0 0 180 260" fill="none">
             <defs>
               <linearGradient id="vnMapGrad" x1="0" y1="0" x2="0.65" y2="1">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.78"/>
-                <stop offset="52%" stop-color="#3b82f6" stop-opacity="0.62"/>
-                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.78"/>
+                <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.88"/>
+                <stop offset="52%" stop-color="#7dd3fc" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#fde047" stop-opacity="0.88"/>
               </linearGradient>
             </defs>
 
-            <g stroke="rgba(255,255,255,0.06)" stroke-width="0.75">
-              <line x1="0" y1="62" x2="180" y2="62"/>
-              <line x1="0" y1="125" x2="180" y2="125"/>
-              <line x1="0" y1="188" x2="180" y2="188"/>
-              <line x1="60" y1="0" x2="60" y2="250"/>
-              <line x1="120" y1="0" x2="120" y2="250"/>
+            <g stroke="rgba(255,255,255,0.1)" stroke-width="0.75">
+              <line x1="0" y1="65" x2="180" y2="65"/>
+              <line x1="0" y1="130" x2="180" y2="130"/>
+              <line x1="0" y1="195" x2="180" y2="195"/>
+              <line x1="60" y1="0" x2="60" y2="260"/>
+              <line x1="120" y1="0" x2="120" y2="260"/>
             </g>
 
             <path d="
-              M 42 15
-              L 54 13 L 66 15 L 77 20 L 84 26 L 78 34 L 88 41 L 79 49
-              L 71 57 L 68 68 L 73 80 L 82 93 L 94 107 L 105 123
-              L 112 141 L 109 159 L 99 175 L 86 188 L 74 202 L 65 218
-              L 56 229 L 49 226 L 51 213 L 45 201 L 47 187 L 57 176
-              L 67 162 L 71 144 L 66 124 L 58 104 L 51 83 L 47 62
-              L 42 41 L 39 24 Z"
+              M 43 13
+              L 54 12 L 64 16 L 73 20 L 82 26 L 74 33 L 71 39 L 64 44
+              L 62 54 L 68 66 L 77 79 L 87 93 L 97 108 L 106 124
+              L 108 143 L 103 161 L 92 176 L 79 188 L 69 201 L 60 218
+              L 52 227 L 48 221 L 51 208 L 44 198 L 49 187 L 60 179
+              L 73 171 L 78 156 L 75 138 L 77 120 L 72 103 L 62 87
+              L 52 72 L 46 57 L 38 45 L 28 36 L 26 26 L 34 19 Z"
               fill="url(#vnMapGrad)"
-              stroke="rgba(255,255,255,0.82)"
+              stroke="#ffffff"
               stroke-width="1.35"
               stroke-linejoin="round"
             />
 
-            <!-- Đảo Phú Quốc -->
-            <ellipse cx="37" cy="204" rx="2.8" ry="5" transform="rotate(-12 37 204)"
-                     fill="rgba(125,211,252,0.85)" stroke="rgba(255,255,255,0.75)" stroke-width="0.75"/>
+            <ellipse cx="38" cy="201" rx="2.6" ry="4.8" transform="rotate(-14 38 201)"
+                     fill="#fef08a" stroke="#ffffff" stroke-width="0.75"/>
 
-            <!-- Quần đảo Hoàng Sa -->
             <g>
-              <circle cx="127" cy="108" r="1.35" fill="#fde047"/>
-              <circle cx="132" cy="110" r="1.15" fill="#fde047"/>
-              <circle cx="128" cy="114" r="1.15" fill="#fde047"/>
-              <text x="114" y="123" class="sea-label">Hoàng Sa</text>
+              <circle cx="131" cy="110" r="1.4" fill="#fef08a"/>
+              <circle cx="136" cy="112" r="1.2" fill="#fef08a"/>
+              <circle cx="132" cy="116" r="1.2" fill="#fef08a"/>
+              <text x="118" y="125" class="sea-label">Hoàng Sa</text>
             </g>
 
-            <!-- Quần đảo Trường Sa -->
             <g>
-              <circle cx="130" cy="177" r="1.35" fill="#fde047"/>
-              <circle cx="135" cy="181" r="1.15" fill="#fde047"/>
-              <circle cx="131" cy="186" r="1.15" fill="#fde047"/>
-              <text x="115" y="195" class="sea-label">Trường Sa</text>
+              <circle cx="138" cy="193" r="1.4" fill="#fef08a"/>
+              <circle cx="143" cy="197" r="1.2" fill="#fef08a"/>
+              <circle cx="139" cy="202" r="1.2" fill="#fef08a"/>
+              <text x="123" y="211" class="sea-label">Trường Sa</text>
             </g>
           </svg>
-          <div class="gps-pin" id="gpsPin" style="left: 38%; top: 77%;"></div>
+          <div class="gps-pin" id="gpsPin" style="left: 39.2%; top: 73.7%;"></div>
         </div>
         <div class="location-tag" id="locationText" onclick="initLocationAndWeather()" title="Nhấn để cập nhật vị trí">
           📍 TP. Hồ Chí Minh
@@ -640,17 +689,10 @@
     </div>
 
     <div class="weather-bar">
-      <div class="weather-main">
-        <div class="temp-now" id="tempNow">--°</div>
-        <div class="weather-desc">
-          <strong id="weatherCond">Đang tải thời tiết</strong>
-          <div id="weatherSub">Nhấn góc phải để xem thử hiệu ứng</div>
-        </div>
-      </div>
-      <div class="weather-demo-bar" title="Tự động theo thời tiết thật, hoặc bấm để xem trước hiệu ứng">
-        <button class="fx-chip" id="fx-rain" onclick="setWeatherEffect('rain')">Mưa</button>
-        <button class="fx-chip" id="fx-sun" onclick="setWeatherEffect('sun')">Nắng</button>
-        <button class="fx-chip" id="fx-cloud" onclick="setWeatherEffect('cloud')">Mây</button>
+      <div class="temp-now" id="tempNow">--°</div>
+      <div class="weather-desc">
+        <strong id="weatherCond">Đang tải thời tiết...</strong>
+        <div id="weatherSub">Tự động theo thời tiết thực tế</div>
       </div>
     </div>
   </div>
@@ -661,10 +703,10 @@
   <div class="modal-box">
     <h3>Lịch Ca Làm Việc</h3>
     <div class="field-row">
-      <label>Chế độ ca hiển thị</label>
+      <label>Hiển thị ca làm việc</label>
       <select id="shiftModeSelect">
+        <option value="ALL_SHIFTS">Tất cả các ca trực hôm đó (Ngày + Đêm)</option>
         <option value="MY_A1">Lịch của tôi (A1 + A123)</option>
-        <option value="ALL_SHIFTS">Tất cả các ca (Ngày + Đêm)</option>
         <option value="A123">Kíp Chính: A123</option>
         <option value="B123">Kíp Chính: B123</option>
         <option value="C123">Kíp Chính: C123</option>
@@ -813,17 +855,17 @@ function toDateKey(d) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-const SHIFT_PREF_KEY = "lich_intel_widget_pref_v1";
+const SHIFT_PREF_KEY = "lich_intel_widget_pref_v2";
 
 function getShiftPref() {
   try {
     const raw = JSON.parse(localStorage.getItem(SHIFT_PREF_KEY) || "{}");
     return {
-      mode: raw.mode || "MY_A1",
+      mode: raw.mode || "ALL_SHIFTS",
       notes: raw.notes || {}
     };
   } catch (e) {
-    return { mode: "MY_A1", notes: {} };
+    return { mode: "ALL_SHIFTS", notes: {} };
   }
 }
 
@@ -845,29 +887,12 @@ function getDayShiftInfo(dateObj, pref) {
   const key = toDateKey(dateObj);
   const note = (pref.notes && pref.notes[key]) || "";
 
-  if (Object.prototype.hasOwnProperty.call(FIXED_USER_DAYS, key)) {
-    const fixed = FIXED_USER_DAYS[key];
-    return {
-      isRest: fixed.status === "OFF",
-      badge: fixed.label || "NGHỈ",
-      title: fixed.label || "Nghỉ ca",
-      shortTag: fixed.label || "Nghỉ",
-      note
-    };
-  }
-
   const ym = `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}`;
   const db = MONTHS_DB[ym];
   const idx = dateObj.getDate() - 1;
 
   if (!db || idx < 0 || idx >= db.dates.length) {
-    return {
-      isRest: false,
-      badge: pref.mode,
-      title: `Chế độ ${pref.mode}`,
-      shortTag: pref.mode,
-      note
-    };
+    return { badge: "CA", title: `Chưa có dữ liệu tháng ${ym}`, shortTag: "--", note };
   }
 
   const dC = db.dayC[idx] || "";
@@ -876,55 +901,53 @@ function getDayShiftInfo(dateObj, pref) {
   const nHT = db.nightHT[idx] || "";
   const mode = pref.mode;
 
-  if (mode === "MY_A1") {
-    const hasDay = (dC === "A123") || matchesSubteam(dHT, "A1");
-    const hasNight = (nC === "A123") || matchesSubteam(nHT, "A1");
-    if (hasDay && hasNight) {
-      return { isRest: false, badge: "Ngày + Đêm", title: "Ca Ngày + Ca Đêm (A1/A123)", shortTag: "N+Đ", note };
-    }
-    if (hasDay) {
-      const tag = dC === "A123" && dHT === "A1" ? "Ngày • A1+A123" : (dC === "A123" ? "Ngày • A123" : `Ngày • ${dHT}`);
-      return { isRest: false, badge: "CA NGÀY", title: tag, shortTag: "Ngày", note };
-    }
-    if (hasNight) {
-      const tag = nC === "A123" && nHT === "A1" ? "Đêm • A1+A123" : (nC === "A123" ? "Đêm • A123" : `Đêm • ${nHT}`);
-      return { isRest: false, badge: "CA ĐÊM", title: tag, shortTag: "Đêm", note };
-    }
-    return { isRest: true, badge: "NGHỈ", title: "Nghỉ ca (A1 / A123)", shortTag: "Nghỉ", note };
-  }
-
   if (mode === "ALL_SHIFTS") {
+    const nowHour = new Date().getHours();
+    const isNowDay = nowHour >= 6 && nowHour < 18;
+    const activeBadge = isNowDay ? `${dC} • ${dHT}` : `${nC} • ${nHT}`;
     return {
-      isRest: false,
-      badge: "N/Đ",
+      badge: activeBadge,
       title: `Ngày: ${dC}/${dHT} • Đêm: ${nC}/${nHT}`,
       shortTag: `${dHT}/${nHT}`,
       note
     };
   }
 
+  if (mode === "MY_A1") {
+    const hasDay = (dC === "A123") || matchesSubteam(dHT, "A1");
+    const hasNight = (nC === "A123") || matchesSubteam(nHT, "A1");
+    if (hasDay && hasNight) {
+      return { badge: "N+Đ A1", title: `Ngày: ${dC}/${dHT} • Đêm: ${nC}/${nHT}`, shortTag: "N+Đ", note };
+    }
+    if (hasDay) {
+      return { badge: `NGÀY • ${dC}`, title: `Ca Ngày: ${dC} + ${dHT}`, shortTag: "Ngày", note };
+    }
+    if (hasNight) {
+      return { badge: `ĐÊM • ${nC}`, title: `Ca Đêm: ${nC} + ${nHT}`, shortTag: "Đêm", note };
+    }
+    return { badge: `${dC}/${nC}`, title: `Ngày: ${dC}/${dHT} • Đêm: ${nC}/${nHT}`, shortTag: dHT, note };
+  }
+
   if (["A123", "B123", "C123", "D123"].includes(mode)) {
     const isD = dC === mode;
     const isN = nC === mode;
-    if (isD && isN) return { isRest: false, badge: mode, title: `${mode} • Ngày + Đêm`, shortTag: mode, note };
-    if (isD) return { isRest: false, badge: mode, title: `${mode} • Ca Ngày`, shortTag: `${mode}N`, note };
-    if (isN) return { isRest: false, badge: mode, title: `${mode} • Ca Đêm`, shortTag: `${mode}Đ`, note };
-    return { isRest: true, badge: "NGHỈ", title: `Nghỉ (${mode})`, shortTag: "Nghỉ", note };
+    if (isD && isN) return { badge: mode, title: `${mode} • Ngày + Đêm`, shortTag: mode, note };
+    if (isD) return { badge: `${mode} NGÀY`, title: `${mode} • Ca Ngày (${dHT})`, shortTag: `${mode}N`, note };
+    if (isN) return { badge: `${mode} ĐÊM`, title: `${mode} • Ca Đêm (${nHT})`, shortTag: `${mode}Đ`, note };
+    return { badge: `${dC}/${nC}`, title: `Hôm nay trực: Ngày ${dC} • Đêm ${nC}`, shortTag: dC, note };
   }
 
   const isD = matchesSubteam(dHT, mode);
   const isN = matchesSubteam(nHT, mode);
-  if (isD && isN) return { isRest: false, badge: mode, title: `${mode} • Ngày + Đêm`, shortTag: mode, note };
-  if (isD) return { isRest: false, badge: mode, title: `${mode} • Ca Ngày`, shortTag: `${mode}N`, note };
-  if (isN) return { isRest: false, badge: mode, title: `${mode} • Ca Đêm`, shortTag: `${mode}Đ`, note };
-  return { isRest: true, badge: "NGHỈ", title: `Nghỉ (${mode})`, shortTag: "Nghỉ", note };
+  if (isD && isN) return { badge: mode, title: `${mode} • Ngày + Đêm`, shortTag: mode, note };
+  if (isD) return { badge: `${mode} NGÀY`, title: `${mode} • Ca Ngày (${dC})`, shortTag: `${mode}N`, note };
+  if (isN) return { badge: `${mode} ĐÊM`, title: `${mode} • Ca Đêm (${nC})`, shortTag: `${mode}Đ`, note };
+  return { badge: `${dHT}/${nHT}`, title: `Hôm nay trực: Ngày ${dHT} • Đêm ${nHT}`, shortTag: dHT, note };
 }
 
 function renderShiftForDate(dateObj) {
   const pref = getShiftPref();
   const info = getDayShiftInfo(dateObj, pref);
-  const strip = document.getElementById('shiftStrip');
-  strip.classList.toggle('is-rest', info.isRest);
 
   document.getElementById('shiftCodeBadge').textContent = info.badge;
   document.getElementById('shiftDescText').textContent = info.note ? `${info.title} • ${info.note}` : info.title;
@@ -971,6 +994,7 @@ function updateClock() {
   if (h >= 5 && h < 11) greet = "Buổi sáng năng lượng";
   else if (h >= 11 && h < 14) greet = "Buổi trưa vui vẻ";
   else if (h >= 14 && h < 18) greet = "Buổi chiều thuận lợi";
+  else if (h >= 22 || h < 5) greet = "Khuya rồi, nghỉ ngơi nhé";
   document.getElementById('greetingText').textContent = greet;
 }
 setInterval(updateClock, 1000);
@@ -1154,7 +1178,7 @@ function renderMonthCalendar() {
     cell.innerHTML = `
       <span class="s-num">${cellDate.getDate()}</span>
       <span class="l-num">${lunar.day === 1 ? `1/${lunar.month}` : lunar.day}</span>
-      <span class="shift-dot${sInfo.isRest ? ' rest' : ''}">${tagText}</span>
+      <span class="shift-dot">${tagText}</span>
     `;
     cell.onclick = () => {
       selectedDate = cellDate;
@@ -1172,7 +1196,7 @@ function changeMonth(delta) {
 
 renderDayCard(selectedDate);
 
-/* ================= 4. ĐỊNH VỊ GPS & THỜI TIẾT ================= */
+/* ================= 4. ĐỊNH VỊ GPS & THỜI TIẾT NGÀY + ĐÊM ================= */
 const CACHE_KEY = "lich_viet_widget_cache_v1";
 
 function saveCache(patch) {
@@ -1193,27 +1217,90 @@ function loadCache() {
 function updateMapPin(lat, lon) {
   const clampedLat = Math.min(23.4, Math.max(8.5, lat));
   const clampedLon = Math.min(109.5, Math.max(102.1, lon));
-  const topPct = ((23.4 - clampedLat) / (23.4 - 8.5)) * 74 + 10;
-  const leftPct = ((clampedLon - 102.1) / (109.5 - 102.1)) * 34 + 27;
+  const svgX = 22 + (clampedLon - 102.0) * 8.2;
+  const svgY = 12 + (23.4 - clampedLat) * 14.3;
+  const leftPct = (svgX / 180) * 100;
+  const topPct = (svgY / 260) * 100;
   const pin = document.getElementById('gpsPin');
-  pin.style.left = `${leftPct}%`;
-  pin.style.top = `${topPct}%`;
+  pin.style.left = `${leftPct.toFixed(1)}%`;
+  pin.style.top = `${topPct.toFixed(1)}%`;
 }
 
-function applyWeatherUI({ temp, hum, code, tMax, tMin, timeStr }) {
+function resolveIsDaytime(apiIsDay) {
+  const h = new Date().getHours();
+  if (h >= 19 || h < 5) return false;
+  if (h >= 7 && h < 17) return true;
+  return apiIsDay !== false;
+}
+
+function mapWmoToState(code, isDay = true) {
+  if (code === 0) {
+    return isDay
+      ? { desc: "Trời quang nắng đẹp", theme: "clear", fx: "sun" }
+      : { desc: "Đêm quang trăng sao", theme: "clear-night", fx: "moon-stars" };
+  }
+  if (code === 1 || code === 2) {
+    if (isDay) {
+      return {
+        desc: code === 1 ? "Ít mây, nắng nhẹ" : "Có mây rải rác",
+        theme: "partly-cloudy",
+        fx: "partly-cloud"
+      };
+    }
+    return {
+      desc: code === 1 ? "Đêm ít mây, có sao" : "Đêm có mây rải rác",
+      theme: "cloudy-night",
+      fx: "night-cloud"
+    };
+  }
+  if (code === 3) {
+    return isDay
+      ? { desc: "Nhiều mây u ám", theme: "cloudy", fx: "cloud" }
+      : { desc: "Đêm nhiều mây", theme: "cloudy-night", fx: "night-cloud" };
+  }
+  if (code === 45 || code === 48) {
+    return {
+      desc: code === 48 ? "Sương mù đóng băng" : (isDay ? "Sương mù dày" : "Sương mù đêm"),
+      theme: "fog",
+      fx: "fog"
+    };
+  }
+  if ([51, 53, 55, 56, 57].includes(code)) {
+    return {
+      desc: isDay ? "Mưa phùn nhẹ" : "Mưa phùn ban đêm",
+      theme: "drizzle",
+      fx: "drizzle"
+    };
+  }
+  if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) {
+    const base = [65, 82].includes(code) ? "Mưa rào lớn" : ([61, 80].includes(code) ? "Mưa rào nhẹ" : "Có mưa");
+    return {
+      desc: isDay ? base : `${base} đêm`,
+      theme: "rain",
+      fx: isDay ? "rain" : "rain-night"
+    };
+  }
+  if ([95, 96, 99].includes(code)) {
+    const base = code >= 96 ? "Dông kèm mưa đá" : "Mưa dông sấm sét";
+    return {
+      desc: isDay ? base : `${base} ban đêm`,
+      theme: "thunder",
+      fx: "thunder"
+    };
+  }
+  return isDay
+    ? { desc: "Trời quang nắng đẹp", theme: "clear", fx: "sun" }
+    : { desc: "Đêm quang trăng sao", theme: "clear-night", fx: "moon-stars" };
+}
+
+function applyWeatherUI({ temp, hum, code, isDay = true, tMax, tMin, timeStr }) {
   document.getElementById('tempNow').textContent = `${temp}°`;
   document.getElementById('weatherSub').textContent = `${tMax}°/${tMin}° • Độ ẩm ${hum}%`;
 
-  let desc = "Trời quang nắng đẹp", fx = "sun";
-  if ([51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99].includes(code)) {
-    desc = "Có mưa rào / Mưa";
-    fx = "rain";
-  } else if ([2, 3, 45, 48].includes(code)) {
-    desc = "Nhiều mây";
-    fx = "cloud";
-  }
-  document.getElementById('weatherCond').textContent = desc;
-  setWeatherEffect(fx);
+  const dayFlag = resolveIsDaytime(isDay);
+  const state = mapWmoToState(code, dayFlag);
+  document.getElementById('weatherCond').textContent = state.desc;
+  setWeatherState(state.theme, state.fx);
   if (timeStr) {
     document.getElementById('subStatus').textContent = `Cập nhật ${timeStr}`;
   }
@@ -1221,7 +1308,7 @@ function applyWeatherUI({ temp, hum, code, tMax, tMin, timeStr }) {
 
 async function fetchWeatherOnly(lat, lon) {
   try {
-    const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto`;
+    const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&timezone=auto`;
     const wRes = await fetch(wUrl);
     if (!wRes.ok) throw new Error("Weather HTTP error");
     const wData = await wRes.json();
@@ -1230,6 +1317,7 @@ async function fetchWeatherOnly(lat, lon) {
       temp: Math.round(wData.current.temperature_2m),
       hum: wData.current.relative_humidity_2m,
       code: wData.current.weather_code,
+      isDay: wData.current.is_day === 1,
       tMax: Math.round(wData.daily.temperature_2m_max[0]),
       tMin: Math.round(wData.daily.temperature_2m_min[0]),
       timeStr: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
@@ -1293,11 +1381,20 @@ function initLocationAndWeather() {
   }
 }
 
-/* ================= 5. HIỆU ỨNG MƯA / NẮNG / MÂY TOÀN KHUNG HÌNH ================= */
+/* ================= 5. HIỆU ỨNG BẦU TRỜI NGÀY & ĐÊM ================= */
 const canvas = document.getElementById('weatherCanvas');
 const ctx = canvas.getContext('2d');
 let currentFx = 'sun';
 let particles = [];
+let shootingStar = null;
+let lightningAlpha = 0;
+let lightningTimer = 0;
+
+const ALL_THEMES = [
+  'wx-clear', 'wx-partly-cloudy', 'wx-cloudy',
+  'wx-clear-night', 'wx-cloudy-night',
+  'wx-fog', 'wx-drizzle', 'wx-rain', 'wx-thunder'
+];
 
 function resizeCanvas() {
   const rect = canvas.parentElement.getBoundingClientRect();
@@ -1308,45 +1405,134 @@ function resizeCanvas() {
 window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
 
-function setWeatherEffect(type) {
-  currentFx = type;
-  document.querySelectorAll('.fx-chip').forEach(b => b.classList.remove('active'));
-  const activeBtn = document.getElementById(`fx-${type}`);
-  if (activeBtn) activeBtn.classList.add('active');
+function setWeatherState(themeClass, fxType) {
+  currentFx = fxType;
+  document.body.classList.remove(...ALL_THEMES);
+  document.body.classList.add(`wx-${themeClass}`);
 
   const w = canvas.parentElement.clientWidth;
   const h = canvas.parentElement.clientHeight;
   particles = [];
+  shootingStar = null;
+  lightningAlpha = 0;
 
-  if (type === 'rain') {
-    for (let i = 0; i < 85; i++) {
+  if (fxType === 'rain' || fxType === 'drizzle' || fxType === 'rain-night' || fxType === 'thunder') {
+    const isDrizzle = fxType === 'drizzle';
+    const count = isDrizzle ? 55 : (fxType === 'thunder' ? 115 : 95);
+    for (let i = 0; i < count; i++) {
       particles.push({
         x: Math.random() * w,
         y: Math.random() * h,
-        len: 10 + Math.random() * 14,
-        speed: 6 + Math.random() * 6,
-        alpha: 0.2 + Math.random() * 0.45
+        len: isDrizzle ? (5 + Math.random() * 5) : (11 + Math.random() * 14),
+        speed: isDrizzle ? (3 + Math.random() * 2.5) : (6.5 + Math.random() * 6),
+        alpha: isDrizzle ? (0.18 + Math.random() * 0.28) : (0.25 + Math.random() * 0.45)
       });
     }
-  } else if (type === 'cloud') {
+  } else if (fxType === 'cloud' || fxType === 'partly-cloud' || fxType === 'night-cloud') {
+    const count = fxType === 'partly-cloud' ? 5 : 8;
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: 16 + Math.random() * (h * 0.68),
+        r: 44 + Math.random() * 58,
+        speed: 0.22 + Math.random() * 0.32
+      });
+    }
+  } else if (fxType === 'fog') {
     for (let i = 0; i < 6; i++) {
       particles.push({
         x: Math.random() * w,
-        y: 15 + Math.random() * (h * 0.65),
-        r: 45 + Math.random() * 55,
-        speed: 0.25 + Math.random() * 0.35
+        y: 25 + i * (h / 6.5),
+        rw: 110 + Math.random() * 90,
+        rh: 26 + Math.random() * 22,
+        speed: 0.2 + Math.random() * 0.25,
+        alpha: 0.14 + Math.random() * 0.12
       });
     }
-  } else if (type === 'sun') {
-    for (let i = 0; i < 24; i++) {
+  } else if (fxType === 'moon-stars') {
+    for (let i = 0; i < 42; i++) {
       particles.push({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: 1 + Math.random() * 2.2,
-        vy: -0.2 - Math.random() * 0.3,
+        r: 0.8 + Math.random() * 1.8,
         phase: Math.random() * Math.PI * 2
       });
     }
+  } else if (fxType === 'sun') {
+    for (let i = 0; i < 20; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1.2 + Math.random() * 2.2,
+        vy: -0.18 - Math.random() * 0.28,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+  }
+}
+
+function drawSunGlow(w, h) {
+  const sunX = w * 0.84;
+  const sunY = 36;
+  const glow = ctx.createRadialGradient(sunX, sunY, 6, sunX, sunY, w * 0.9);
+  glow.addColorStop(0, 'rgba(254, 249, 195, 0.65)');
+  glow.addColorStop(0.16, 'rgba(253, 224, 71, 0.34)');
+  glow.addColorStop(0.45, 'rgba(125, 211, 252, 0.12)');
+  glow.addColorStop(1, 'rgba(125, 211, 252, 0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.fillStyle = 'rgba(254, 240, 138, 0.88)';
+  ctx.beginPath();
+  ctx.arc(sunX, sunY, 16, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function drawMoonGlow(w, h) {
+  const moonX = w * 0.84;
+  const moonY = 36;
+  const glow = ctx.createRadialGradient(moonX, moonY, 4, moonX, moonY, w * 0.65);
+  glow.addColorStop(0, 'rgba(224, 231, 255, 0.36)');
+  glow.addColorStop(0.25, 'rgba(129, 140, 248, 0.14)');
+  glow.addColorStop(1, 'rgba(15, 23, 42, 0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  // Vầng trăng dịu ban đêm
+  ctx.fillStyle = 'rgba(248, 250, 252, 0.82)';
+  ctx.beginPath();
+  ctx.arc(moonX, moonY, 12.5, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function drawRain(w, h, colorRgb) {
+  ctx.lineWidth = 1.25;
+  ctx.lineCap = 'round';
+  for (const p of particles) {
+    ctx.strokeStyle = `rgba(${colorRgb}, ${p.alpha})`;
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    ctx.lineTo(p.x - 2.2, p.y + p.len);
+    ctx.stroke();
+
+    p.x -= 1.1;
+    p.y += p.speed;
+    if (p.y > h) { p.y = -p.len; p.x = Math.random() * (w + 30); }
+  }
+}
+
+function drawClouds(w, rgbaCenter = 'rgba(241, 245, 249, 0.25)') {
+  for (const c of particles) {
+    const grad = ctx.createRadialGradient(c.x, c.y, 4, c.x, c.y, c.r);
+    grad.addColorStop(0, rgbaCenter);
+    grad.addColorStop(1, 'rgba(15, 23, 42, 0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+    ctx.fill();
+
+    c.x += c.speed;
+    if (c.x - c.r > w) c.x = -c.r;
   }
 }
 
@@ -1355,57 +1541,87 @@ function animateWeather() {
   const h = canvas.parentElement.clientHeight;
   ctx.clearRect(0, 0, w, h);
 
-  if (currentFx === 'rain') {
-    ctx.lineWidth = 1.2;
-    ctx.lineCap = 'round';
-    for (const p of particles) {
-      ctx.strokeStyle = `rgba(147, 197, 253, ${p.alpha})`;
-      ctx.beginPath();
-      ctx.moveTo(p.x, p.y);
-      ctx.lineTo(p.x - 2.5, p.y + p.len);
-      ctx.stroke();
-
-      p.x -= 1.2;
-      p.y += p.speed;
-      if (p.y > h) { p.y = -p.len; p.x = Math.random() * (w + 30); }
-    }
-  } else if (currentFx === 'cloud') {
-    for (const c of particles) {
-      const grad = ctx.createRadialGradient(c.x, c.y, 4, c.x, c.y, c.r);
-      grad.addColorStop(0, 'rgba(226, 232, 240, 0.22)');
-      grad.addColorStop(1, 'rgba(226, 232, 240, 0)');
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-      ctx.fill();
-
-      c.x += c.speed;
-      if (c.x - c.r > w) c.x = -c.r;
-    }
-  } else if (currentFx === 'sun') {
-    const glow = ctx.createRadialGradient(w * 0.85, 20, 10, w * 0.85, 20, w * 0.85);
-    glow.addColorStop(0, 'rgba(251, 191, 36, 0.28)');
-    glow.addColorStop(0.5, 'rgba(245, 158, 11, 0.08)');
-    glow.addColorStop(1, 'rgba(245, 158, 11, 0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, w, h);
-
+  if (currentFx === 'sun') {
+    drawSunGlow(w, h);
     for (const d of particles) {
       d.phase += 0.03;
       d.y += d.vy;
       if (d.y < 0) d.y = h;
       const a = 0.25 + 0.35 * Math.sin(d.phase);
-      ctx.fillStyle = `rgba(253, 230, 138, ${a})`;
+      ctx.fillStyle = `rgba(255, 255, 255, ${a})`;
       ctx.beginPath();
       ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
       ctx.fill();
+    }
+  } else if (currentFx === 'partly-cloud') {
+    drawSunGlow(w, h);
+    drawClouds(w, 'rgba(241, 245, 249, 0.24)');
+  } else if (currentFx === 'cloud') {
+    drawClouds(w, 'rgba(241, 245, 249, 0.24)');
+  } else if (currentFx === 'moon-stars') {
+    drawMoonGlow(w, h);
+    for (const s of particles) {
+      s.phase += 0.035;
+      const a = 0.25 + 0.7 * Math.abs(Math.sin(s.phase));
+      ctx.fillStyle = `rgba(224, 231, 255, ${a})`;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (!shootingStar && Math.random() < 0.004) {
+      shootingStar = { x: Math.random() * (w * 0.7), y: 12 + Math.random() * 50, vx: 4.5, vy: 2.2, life: 22 };
+    }
+    if (shootingStar) {
+      ctx.strokeStyle = `rgba(224, 231, 255, ${shootingStar.life / 22})`;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(shootingStar.x, shootingStar.y);
+      ctx.lineTo(shootingStar.x - shootingStar.vx * 4, shootingStar.y - shootingStar.vy * 4);
+      ctx.stroke();
+      shootingStar.x += shootingStar.vx;
+      shootingStar.y += shootingStar.vy;
+      shootingStar.life--;
+      if (shootingStar.life <= 0) shootingStar = null;
+    }
+  } else if (currentFx === 'night-cloud') {
+    drawClouds(w, 'rgba(51, 65, 85, 0.36)');
+  } else if (currentFx === 'fog') {
+    for (const f of particles) {
+      const grad = ctx.createRadialGradient(f.x, f.y, 10, f.x, f.y, f.rw * 0.55);
+      grad.addColorStop(0, `rgba(241, 245, 249, ${f.alpha})`);
+      grad.addColorStop(1, 'rgba(241, 245, 249, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.ellipse(f.x, f.y, f.rw * 0.55, f.rh * 0.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      f.x += f.speed;
+      if (f.x - f.rw * 0.55 > w) f.x = -f.rw * 0.55;
+    }
+  } else if (currentFx === 'drizzle') {
+    drawRain(w, h, '224, 242, 254');
+  } else if (currentFx === 'rain') {
+    drawRain(w, h, '186, 230, 253');
+  } else if (currentFx === 'rain-night') {
+    drawRain(w, h, '148, 163, 184');
+  } else if (currentFx === 'thunder') {
+    drawRain(w, h, '196, 181, 253');
+    lightningTimer++;
+    if (lightningTimer > 210 && Math.random() < 0.025) {
+      lightningAlpha = 0.45;
+      lightningTimer = 0;
+    }
+    if (lightningAlpha > 0) {
+      ctx.fillStyle = `rgba(254, 240, 138, ${lightningAlpha})`;
+      ctx.fillRect(0, 0, w, h);
+      lightningAlpha *= 0.82;
     }
   }
 
   requestAnimationFrame(animateWeather);
 }
 
-setWeatherEffect('sun');
+setWeatherState('clear', 'sun');
 animateWeather();
 initLocationAndWeather();
 </script>
